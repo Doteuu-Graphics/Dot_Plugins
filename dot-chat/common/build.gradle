@@ -1,0 +1,5 @@
+// Plain Java shared by every artifact. The others compile these sources into their own jar.
+plugins { id 'java' }
+version = dot_chat_version
+repositories { mavenCentral() }
+tasks.withType(JavaCompile).configureEach { options.release = 17 }

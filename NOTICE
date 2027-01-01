@@ -1,0 +1,29 @@
+Dot Plugins
+Copyright (C) 2027 Doteuu
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License as published by the
+Free Software Foundation, version 3 only (LGPL-3.0-only). The license text is
+in the LICENSE file; it builds on the GNU General Public License version 3,
+which is in the COPYING file.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the licenses for more details.
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG
+OR MICROSOFT.
+
+
+Dot Chat
+========
+
+Three mods showed what Dot Chat should be able to do. Dot Chat is written from
+scratch and contains no code or images from them:
+
+  caramelChat     LGPL-3.0-only  https://github.com/LemonCaramel/caramelChat
+  Chat Heads      MPL-2.0        https://github.com/dzwdz/chat_heads
+  Chat Animation  MIT            https://github.com/Ezzenix/ChatAnimation
+
+If code from another project is ever added, name the file, where it comes from
+and its license here.

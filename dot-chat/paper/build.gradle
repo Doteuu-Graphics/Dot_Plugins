@@ -1,0 +1,20 @@
+plugins { id 'java' }
+version = "${dot_chat_version}+${minecraft_version}"
+base { archivesName = 'dot-chat-paper' }
+
+sourceSets.main.java.srcDirs += '../common/src/main/java'
+repositories {
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    mavenCentral()
+}
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:${paper_api_version}"
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3'
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('plugin.yml') { expand version: v }
+}
+rootProject.tasks.named('release') { from tasks.named('jar') }

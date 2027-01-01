@@ -1,0 +1,46 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' }
+version = "${dot_chat_version}+${minecraft_version}"
+base { archivesName = 'dot-chat-fabric' }
+
+sourceSets {
+    main {
+        java { srcDirs += ['../common/src/main/java', '../minecraft/src/main/java'] }
+        resources { srcDirs += '../minecraft/src/main/resources' }
+    }
+    // plays through the chat in a real game (gradlew :dot-chat:fabric:runChatTest); not part of the mod
+    dev {
+        java { srcDirs += '../minecraft/src/dev/java' }
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('fabric.mod.json') { expand version: v }
+}
+loom {
+    runs {
+        client { programArgs '--username', 'Tester' }
+        chatTest {
+            client()
+            source sourceSets.dev
+            programArgs '--username', 'Tester', '--width', '1280', '--height', '720'
+            runDir 'run/test'
+            if (project.hasProperty('role')) { vmArg "-Ddotchat.role=${project.role}"; runDir "run/${project.role}"; programArgs '--username', project.role == 'guest' ? 'Guest' : 'Tester' }
+        }
+    }
+    mods {
+        dotchat { sourceSet sourceSets.main }
+        dotchat_dev { sourceSet sourceSets.dev }
+    }
+}
+rootProject.tasks.named('release') { from tasks.named('remapJar') }

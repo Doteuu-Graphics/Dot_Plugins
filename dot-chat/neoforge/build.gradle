@@ -1,0 +1,41 @@
+plugins { id 'net.neoforged.moddev' }
+version = "${dot_chat_version}+${minecraft_version}"
+base { archivesName = 'dot-chat-neoforge' }
+
+sourceSets {
+    main {
+        java { srcDirs += ['../common/src/main/java', '../minecraft/src/main/java'] }
+        resources { srcDirs += '../minecraft/src/main/resources' }
+    }
+    // plays through the chat in a real game (gradlew :dot-chat:neoforge:runChatTest); not part of the mod
+    dev {
+        java { srcDirs += '../minecraft/src/dev/java' }
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+repositories { mavenCentral() }
+neoForge {
+    version = neoforge_version
+    addModdingDependenciesTo sourceSets.dev
+    mods {
+        dotchat { sourceSet sourceSets.main }
+        dotchat_dev { sourceSet sourceSets.dev }
+    }
+    runs {
+        client { client(); loadedMods = [mods.dotchat] }
+        chatTest {
+            client()
+            sourceSet = sourceSets.dev
+            gameDirectory = file('run/test')
+            programArguments.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
+        }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: v }
+}
+rootProject.tasks.named('release') { from tasks.named('jar') }

@@ -1,0 +1,40 @@
+// One command builds everything: gradlew build. The files for players and servers end up in build/release.
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7' apply false
+    id 'net.neoforged.moddev' version '2.0.152' apply false
+    id 'xyz.jpenilla.run-velocity' version '3.2.0' apply false
+}
+
+subprojects {
+    plugins.withType(JavaPlugin).configureEach {
+        group = 'com.doteuu'
+        java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+            options.compilerArgs += '-Xlint:deprecation'
+        }
+        tasks.withType(AbstractArchiveTask).configureEach {
+            preserveFileTimestamps = false
+            reproducibleFileOrder = true
+        }
+        tasks.withType(Jar).configureEach {
+            from(rootProject.files('LICENSE', 'COPYING', 'NOTICE')) { into 'META-INF' }
+        }
+        dependencies {
+            testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+            testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        }
+        tasks.withType(Test).configureEach { useJUnitPlatform() }
+    }
+}
+
+// every released jar in one folder
+tasks.register('release', Sync) {
+    into layout.buildDirectory.dir('release')
+}
+tasks.register('build') {
+    group = 'build'
+    description = 'Builds and tests everything, then puts the jars in build/release.'
+    dependsOn 'release', subprojects.collect { "${it.path}:build" }
+}
+tasks.register('clean', Delete) { delete layout.buildDirectory }

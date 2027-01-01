@@ -1,0 +1,30 @@
+build/
+.gradle/
+run/
+runs/
+.idea/
+.kotlin/
+.vscode/
+bin/
+out/
+__pycache__/
+*.iml
+# secrets and local settings never go into this public repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.local.json
+# development notes stay out of the public repository
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.claude/
+/docs/*
+!/docs/guides/
+/docs/guides/*
+!/docs/guides/dot-chat-protocol.md
