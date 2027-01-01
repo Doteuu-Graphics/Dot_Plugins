@@ -25,6 +25,7 @@
 ![채팅창 옮기기](dot-chat/images/move.png)
 
 ### 어떤 파일을 어디에 넣나요?
+파일은 [릴리스](https://github.com/Doteuu-Graphics/Dot_Plugins/releases)에서 받아요.
 
 | 파일 | 넣는 곳 |
 | --- | --- |
