@@ -68,6 +68,26 @@
       "license": "LGPL-3.0-only",
       "versions": [
         {
+          "version": "0.1.1",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "server",
+              "name": "dot-maintenance-fabric-0.1.1+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-maintenance-v0.1.1/dot-maintenance-fabric-0.1.1+1.21.1.jar",
+              "size": 68204,
+              "sha256": "ebfaa97672bef6871f87e74a3efce8147b3841211f90fce691ed0cccf43b3ef3",
+              "sha512": "4264cf0e541cb952e645dadb569bc4b57d0dd02c5a11e110fc575540f3e003ebda86ebbea8824be879d83b6d33d1faddb7e221b48c255324c8ea0f7446f1d83c",
+              "requires": [
+                "P7dR8mSH"
+              ]
+            }
+          ]
+        },
+        {
           "version": "0.1.0",
           "gameVersions": [
             "1.21.1"
@@ -96,6 +116,26 @@
       "summary": "접속해 있지 않은 사람에게도 아이템을 넣은 메일을 보내고, 나중에 메일함에서 받게 하는 서버 모드",
       "license": "LGPL-3.0-only",
       "versions": [
+        {
+          "version": "0.1.1",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "server",
+              "name": "dot-mail-fabric-0.1.1+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-mail-v0.1.1/dot-mail-fabric-0.1.1+1.21.1.jar",
+              "size": 98425,
+              "sha256": "c3cc8b1f71e156f227e943a5144d9f36534f65e425aaeff6943ebdbf3d794d91",
+              "sha512": "fda61fcd7c1c374adbe1102e2e7224c2219b6fc8db2fa0201a8d15a0fa0937272d7656d62fa5ab5ef7c88a29f610fa652cf8e4e79d53fd4cfb551e4823486011",
+              "requires": [
+                "P7dR8mSH"
+              ]
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "gameVersions": [
