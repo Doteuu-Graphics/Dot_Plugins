@@ -157,6 +157,33 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dot-translate",
+      "name": "Dot Translate",
+      "nameKo": "도트 번역",
+      "summary": "데이터 팩과 구조물에 영어로 적혀 있는 이름, 표지판, 책을 플레이어 화면에서 번역해 보여 주는 모드",
+      "license": "LGPL-3.0-only",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "client",
+              "name": "dot-translate-fabric-0.1.0+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-translate-v0.1.0/dot-translate-fabric-0.1.0+1.21.1.jar",
+              "size": 39965,
+              "sha256": "dc9f0ba493689631c99c14f7d6dbb2066a5ae816ea7e59da9502b9f1405ad97a",
+              "sha512": "46729b5a0900e37598de63815d0346433a27ae970864e2115f96c7681019ed02244ee43554b98fa3548562207e2ef52a5fb465db04780103eb7bd177a2f8d79e",
+              "requires": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }
