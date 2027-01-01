@@ -2,6 +2,9 @@ plugins { id 'net.neoforged.moddev' }
 version = "${dot_chat_version}+${minecraft_version}"
 base { archivesName = 'dot-chat-neoforge' }
 
+// with -Pjar the test uses the jar players get instead of the compiled classes
+def asJar = project.hasProperty('jar')
+
 sourceSets {
     main {
         java { srcDirs += ['../common/src/main/java', '../minecraft/src/main/java'] }
@@ -12,7 +15,7 @@ sourceSets {
         java { srcDirs += '../minecraft/src/dev/java' }
         resources { srcDirs += '../minecraft/src/dev/resources' }
         compileClasspath += main.compileClasspath + main.output
-        runtimeClasspath += main.runtimeClasspath + main.output
+        runtimeClasspath += asJar ? main.runtimeClasspath - main.output : main.runtimeClasspath + main.output
     }
 }
 repositories { mavenCentral() }
@@ -28,7 +31,8 @@ neoForge {
         chatTest {
             client()
             sourceSet = sourceSets.dev
-            gameDirectory = file('run/test')
+            gameDirectory = file(asJar ? 'run/release' : 'run/test')
+            if (asJar) loadedMods = [mods.dotchat_dev]
             programArguments.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
         }
     }
@@ -38,5 +42,9 @@ processResources {
     def v = project.version
     inputs.property 'version', v
     filesMatching('META-INF/neoforge.mods.toml') { expand version: v }
+}
+if (asJar) {
+    def putJar = tasks.register('putJar', Sync) { from tasks.named('jar'); into 'run/release/mods' }
+    tasks.matching { it.name == 'runChatTest' }.configureEach { dependsOn putJar }
 }
 rootProject.tasks.named('release') { from tasks.named('jar') }

@@ -75,7 +75,7 @@ JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아
 | 명령 | 하는 일 |
 | --- | --- |
 | `./gradlew :dot-chat:fabric:runChatTest` | 게임을 켜고 채팅을 직접 써 보는 시험. 결과와 화면은 `dot-chat/fabric/run/test/chat-test` |
-| `./gradlew :dot-chat:neoforge:runChatTest` | 같은 시험을 NeoForge에서 |
+| `./gradlew :dot-chat:neoforge:runChatTest` | 같은 시험을 NeoForge에서. `-Pjar`를 붙이면 배포할 jar로 해요 |
 | `./gradlew :dot-chat:fabric:runReleaseTest` | 배포할 jar로 하는 같은 시험. `-Pothers`를 붙이면 겹치는 세 모드도 함께 넣어요 |
 | `./gradlew :dot-chat:fabric:runChatTest -Prole=keyboard` | 윈도우 한글 입력기로 실제 키를 누르는 시험. 도는 동안 키보드와 마우스를 만지지 마세요 |
 | `:dot-chat:velocity:runVelocity`, `-Prole=host`, `-Prole=guest` | 셋을 함께 켜면 Velocity를 거쳐 두 사람이 접속하는 시험. 이 컴퓨터 안에서만 연결돼요 |
