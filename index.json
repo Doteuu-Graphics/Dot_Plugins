@@ -1,4 +1,64 @@
 {
   "schemaVersion": 1,
-  "mods": []
+  "mods": [
+    {
+      "id": "dot-chat",
+      "name": "Dot Chat",
+      "nameKo": "도트 챗",
+      "summary": "한글이 입력창에 바로 보이고, 얼굴·부드러운 움직임·탭이 있고, 마음대로 옮길 수 있는 채팅창",
+      "license": "LGPL-3.0-only",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "both",
+              "name": "dot-chat-fabric-0.1.0+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.0/dot-chat-fabric-0.1.0+1.21.1.jar",
+              "size": 118463,
+              "sha256": "315d35089cb2a3bb963715f604f2ef242f36d9054b217063308051d76d730511",
+              "sha512": "de37b9c615dbd540856814e32827c1da7e9e9962edfaade71edea53f359e1c2b25b8f2be61f7db12ea13918363146f20098338419d38eca1f3e57a127d75661b",
+              "requires": [
+                "P7dR8mSH"
+              ]
+            },
+            {
+              "kind": "neoforge",
+              "side": "both",
+              "name": "dot-chat-neoforge-0.1.0+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.0/dot-chat-neoforge-0.1.0+1.21.1.jar",
+              "size": 117304,
+              "sha256": "4b20f7f0dd4c6a7175e477738a94e974f209bba851997277ad88b220edb18f0f",
+              "sha512": "00a36c3134d06bf041bac1d6509e33233b2f8becda1c1abe861cb27917e718767c4bfe3530b273e326491a69822b753248555d82b16a9c06708545ecbf83e59a",
+              "requires": []
+            },
+            {
+              "kind": "paper",
+              "side": "server",
+              "name": "dot-chat-paper-0.1.0+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.0/dot-chat-paper-0.1.0+1.21.1.jar",
+              "size": 58601,
+              "sha256": "fa44907a41bd66f3e69361a45e4e13880b00978d854aa8a54f16b8e8c8bb56ed",
+              "sha512": "438ee3bcbbb479d551a88101a9141a5627353a8f68567b652266a3f8f517766cdad562a45569ed1a8f1eb7497ae061f36fb560e142365b9f380af8332d91a99f",
+              "requires": []
+            },
+            {
+              "kind": "velocity",
+              "side": "server",
+              "name": "dot-chat-velocity-0.1.0.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.0/dot-chat-velocity-0.1.0.jar",
+              "size": 59211,
+              "sha256": "0fb68e4fa901a07c5c99192f6fd27f7cc73ea3a33dbd6926c10699638bf24f72",
+              "sha512": "3acf90789bd3e75927ae2723046b56d7be0c14e74f4968a150c6c6a30839e2ca2bd9bbc2d72dfd780158eece49ce62d37126d858f1865966ef6849b1c3bd7cff",
+              "requires": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
