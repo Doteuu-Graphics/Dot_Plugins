@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "dot_maintenance_dev",
+  "version": "1",
+  "name": "Dot Maintenance test run",
+  "description": "Goes through a maintenance with two real games. Never shipped.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.doteuu.maintenance.dev.ServerTest"] },
+  "mixins": ["testkit.mixins.json"]
+}

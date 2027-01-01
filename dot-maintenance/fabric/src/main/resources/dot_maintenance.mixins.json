@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.doteuu.maintenance.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["PlayerListMixin", "StatusResponseMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

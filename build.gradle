@@ -28,11 +28,12 @@ subprojects {
     }
 }
 
-// the test game starts in Korean, without sound and without first-run questions
+// the test games start in Korean, without sound and without first-run questions
 subprojects {
-    tasks.matching { it.name in ['runChatTest', 'runReleaseTest'] }.configureEach { task ->
-        def folder = task.name == 'runChatTest' ? task.project.findProperty('role') ?: 'test'
-            : task.project.hasProperty('others') ? 'others' : 'release'
+    tasks.matching { it.name in ['runChatTest', 'runReleaseTest', 'runServerTest', 'runMailTest'] }.configureEach { task ->
+        def role = task.project.findProperty('role')
+        def folder = task.name == 'runReleaseTest' ? (task.project.hasProperty('others') ? 'others' : 'release')
+            : role ?: (task.name == 'runChatTest' ? 'test' : 'host')
         doFirst {
             def options = task.project.file("run/${folder}/options.txt")
             if (!options.exists()) {
