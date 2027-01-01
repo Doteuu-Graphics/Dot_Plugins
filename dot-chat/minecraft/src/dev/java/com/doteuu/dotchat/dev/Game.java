@@ -1,5 +1,6 @@
 package com.doteuu.dotchat.dev;
 
+import com.doteuu.dotchat.dev.mixin.Mouse;
 import com.doteuu.dotchat.mc.DotChat;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
@@ -10,7 +11,6 @@ import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.MouseHandler;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -130,13 +130,11 @@ final class Game {
 
     void move(double x, double y) {
         double scale = MC.getWindow().getGuiScale();
-        run(() -> mouse("onMove", new Class<?>[] {long.class, double.class, double.class},
-            MC.getWindow().getWindow(), x * scale, y * scale));
+        run(() -> ((Mouse) MC.mouseHandler).dotchat_dev$move(MC.getWindow().getWindow(), x * scale, y * scale));
     }
 
     void button(boolean down) {
-        run(() -> mouse("onPress", new Class<?>[] {long.class, int.class, int.class, int.class},
-            MC.getWindow().getWindow(), 0, down ? 1 : 0, 0));
+        run(() -> ((Mouse) MC.mouseHandler).dotchat_dev$press(MC.getWindow().getWindow(), 0, down ? 1 : 0, 0));
     }
 
     void click(double x, double y) throws InterruptedException {
@@ -147,15 +145,5 @@ final class Game {
         pause(50);
         button(false);
         pause(150);
-    }
-
-    private static void mouse(String method, Class<?>[] types, Object... args) {
-        try {
-            var m = MouseHandler.class.getDeclaredMethod(method, types);
-            m.setAccessible(true);
-            m.invoke(MC.mouseHandler, args);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException(e);
-        }
     }
 }

@@ -3,6 +3,6 @@
   "package": "com.doteuu.dotchat.dev.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["PlayerListMixin"],
-  "client": ["AllMessages"],
+  "client": ["AllMessages", "Mouse", "PlayerNames"],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,0 +1,14 @@
+{
+  "id": "dot-chat",
+  "name": "Dot Chat",
+  "nameKo": "도트 챗",
+  "summary": "한글이 입력창에 바로 보이고, 얼굴·부드러운 움직임·탭이 있고, 마음대로 옮길 수 있는 채팅창",
+  "license": "LGPL-3.0-only",
+  "gameVersions": ["1.21.1"],
+  "files": {
+    "fabric": { "side": "both", "requires": ["P7dR8mSH"] },
+    "neoforge": { "side": "both", "requires": [] },
+    "paper": { "side": "server", "requires": [] },
+    "velocity": { "side": "server", "requires": [] }
+  }
+}

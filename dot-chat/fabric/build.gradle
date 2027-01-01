@@ -46,4 +46,39 @@ loom {
         dotchat_dev { sourceSet sourceSets.dev }
     }
 }
+// The same test with the jar players get, in a game that was not built here: gradlew runReleaseTest. With -Pothers,
+// caramelChat, Chat Heads and Chat Animation are installed next to it.
+def others = project.hasProperty('others')
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+dependencies {
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    if (others) {
+        productionRuntimeMods 'maven.modrinth:caramel-chat:DThCgWlO'
+        productionRuntimeMods 'maven.modrinth:chat-heads:efOFlch5'
+        productionRuntimeMods 'maven.modrinth:chatanimation:sRAWVgYL'
+    }
+}
+tasks.register('devJar', Jar) {
+    from sourceSets.dev.output
+    archiveClassifier = 'dev-test'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+tasks.register('remapDevJar', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn 'devJar'
+    inputFile = tasks.named('devJar').flatMap { it.archiveFile }
+    classpath.from sourceSets.dev.compileClasspath
+    archiveClassifier = 'dev-test-remapped'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+tasks.register('runReleaseTest', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from tasks.named('remapDevJar')
+    runDir = file(others ? 'run/others' : 'run/release')
+    programArgs.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
+}
+
 rootProject.tasks.named('release') { from tasks.named('remapJar') }

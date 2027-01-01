@@ -33,7 +33,6 @@ sourceSets.main.java.srcDir buildInfo
 tasks.named('runVelocity') {
     velocityVersion(velocity_run_version)
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
-    jvmArgs '-Dvelocity.packet-decode-logging=true'
     doFirst { copy { from 'src/dev/velocity.toml'; into 'run' } }
 }
 rootProject.tasks.named('release') { from tasks.named('jar') }

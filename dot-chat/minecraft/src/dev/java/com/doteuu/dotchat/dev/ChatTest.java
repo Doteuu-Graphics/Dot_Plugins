@@ -3,6 +3,7 @@ package com.doteuu.dotchat.dev;
 import static com.doteuu.dotchat.dev.Game.MC;
 
 import com.doteuu.dotchat.dev.mixin.AllMessages;
+import com.doteuu.dotchat.dev.mixin.PlayerNames;
 import com.doteuu.dotchat.logic.Kind;
 import com.doteuu.dotchat.logic.Tab;
 import com.doteuu.dotchat.mc.client.ChatConfig;
@@ -19,12 +20,10 @@ import com.sun.jna.NativeLibrary;
 import com.sun.jna.Pointer;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.Util;
 import net.minecraft.client.GuiMessage;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.ChatType;
@@ -63,14 +62,20 @@ final class ChatTest {
         game.check("the server half answered", true, DotChatClient.serverAnswered());
 
         somePlayers();
-        hangul();
+        if (DotChatClient.otherHangul()) {
+            others();
+        } else {
+            hangul();
+        }
         messages();
         tabs();
         moving();
         game.open(new SettingsScreen(null));
         game.shot("settings");
         game.open(null);
-        windowsInput();
+        if (!DotChatClient.otherHangul()) {
+            windowsInput();
+        }
     }
 
     static void newWorld(Game game) throws Exception {
@@ -93,17 +98,9 @@ final class ChatTest {
     /** Names for the player list, so that there are faces to show. */
     private void somePlayers() {
         game.run(() -> {
-            try {
-                var field = ClientPacketListener.class.getDeclaredField("playerInfoMap");
-                field.setAccessible(true);
-                @SuppressWarnings("unchecked")
-                Map<UUID, PlayerInfo> players = (Map<UUID, PlayerInfo>) field.get(MC.getConnection());
-                for (String name : List.of("Alex", "Minji", "Steve")) {
-                    UUID id = UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
-                    players.put(id, new PlayerInfo(new GameProfile(id, name), false));
-                }
-            } catch (ReflectiveOperationException e) {
-                throw new IllegalStateException(e);
+            for (String name : List.of("Alex", "Minji", "Steve")) {
+                UUID id = UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8));
+                ((PlayerNames) MC.getConnection()).dotchat_dev$all().put(id, new PlayerInfo(new GameProfile(id, name), false));
             }
         });
     }
@@ -150,6 +147,20 @@ final class ChatTest {
         game.key(GLFW.GLFW_KEY_ENTER);
         game.pause(300);
         game.check("command output is a notice", Kind.NOTICE, Lines.of(newest()).kind());
+    }
+
+    /** caramelChat, Chat Heads and Chat Animation are installed too: each keeps doing what it does. */
+    private void others() throws Exception {
+        game.check("faces are left to Chat Heads", false, DotChatClient.heads());
+        game.check("animation is left to Chat Animation", false, DotChatClient.animations());
+        game.check("Hangul is left to caramelChat", ChatConfig.Hangul.OFF, DotChatClient.hangul());
+        game.openChat();
+        game.type("hello");
+        game.check("typing still works", "hello", game.client(() -> field().getValue()));
+        game.key(GLFW.GLFW_KEY_ENTER);
+        game.pause(500);
+        game.check("and sends", "<Tester> hello", newest().content().getString());
+        command("time set noon");
     }
 
     private static GuiMessage newest() {
@@ -212,7 +223,7 @@ final class ChatTest {
                 game.shot("sliding-" + i);
             }
         }
-        game.check("a new message slides in", true, most > 1);
+        game.check("a new message slides in", DotChatClient.animations(), most > 1);
         game.check("and comes to rest", 0.0, game.client(() -> DotChatClient.slide().offset(Util.getMillis())));
     }
 

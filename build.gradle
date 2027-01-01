@@ -30,9 +30,11 @@ subprojects {
 
 // the test game starts in Korean, without sound and without first-run questions
 subprojects {
-    tasks.matching { it.name == 'runChatTest' }.configureEach { task ->
+    tasks.matching { it.name in ['runChatTest', 'runReleaseTest'] }.configureEach { task ->
+        def folder = task.name == 'runChatTest' ? task.project.findProperty('role') ?: 'test'
+            : task.project.hasProperty('others') ? 'others' : 'release'
         doFirst {
-            def options = task.project.file("run/${task.project.findProperty('role') ?: 'test'}/options.txt")
+            def options = task.project.file("run/${folder}/options.txt")
             if (!options.exists()) {
                 options.parentFile.mkdirs()
                 options.text = ['lang:ko_kr', 'onboardAccessibility:false', 'pauseOnLostFocus:false', 'skipMultiplayerWarning:true',
@@ -49,6 +51,6 @@ tasks.register('release', Sync) {
 tasks.register('build') {
     group = 'build'
     description = 'Builds and tests everything, then puts the jars in build/release.'
-    dependsOn 'release', subprojects.collect { "${it.path}:build" }
+    dependsOn 'release', subprojects.findAll { it.buildFile.exists() }.collect { "${it.path}:build" }
 }
 tasks.register('clean', Delete) { delete layout.buildDirectory }
