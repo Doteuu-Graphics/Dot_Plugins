@@ -5,10 +5,11 @@ package com.doteuu.dotchat.logic;
  * screen when the game window, the GUI scale or the chat size changes.
  *
  * @param x 0 is the left edge, 1 the right edge
- * @param y 0 is as high as the window can go, 1 as low as it can go
+ * @param y where the lower edge is: 0 is the top of the screen, 1 as low as it can go. Messages grow upwards, so near
+ *          the top the window moves down as it fills
  */
 public record Placement(double x, double y) {
-    /** All in GUI pixels. {@code below} is what must stay free under the window: the tab bar and the input line. */
+    /** All in GUI pixels. {@code height} is how much of the window is filled, {@code below} is what must stay free under the window: the tab bar and the input line. */
     public record Space(int screenWidth, int screenHeight, int width, int height, int below) {
         int freeX() {
             return Math.max(0, screenWidth - width);
@@ -35,14 +36,12 @@ public record Placement(double x, double y) {
 
     /** Bottom edge of the window; messages grow upwards from here. */
     public int bottom(Space s) {
-        return s.highest() + (int) Math.round(y * (s.lowest() - s.highest()));
+        return Math.max(s.highest(), (int) Math.round(y * s.lowest()));
     }
 
     /** The placement that puts the window there, as close as the screen allows. */
     public static Placement at(int left, int bottom, Space s) {
-        int roomY = s.lowest() - s.highest();
-        return new Placement(s.freeX() == 0 ? 0 : (double) left / s.freeX(),
-            roomY == 0 ? 1 : (double) (bottom - s.highest()) / roomY);
+        return new Placement(s.freeX() == 0 ? 0 : (double) left / s.freeX(), (double) bottom / s.lowest());
     }
 
     private static double clamp(double v) {

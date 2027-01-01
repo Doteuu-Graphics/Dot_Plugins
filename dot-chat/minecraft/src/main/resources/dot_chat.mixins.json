@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.doteuu.dotchat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["CommandsMixin"],
+  "client": [
+    "client.ChatComponentAccess",
+    "client.ChatComponentMixin",
+    "client.ChatListenerMixin",
+    "client.ChatScreenMixin",
+    "client.ChatTypeBoundMixin",
+    "client.EditBoxMixin",
+    "client.MinecraftMixin",
+    "client.MouseHandlerAccess"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

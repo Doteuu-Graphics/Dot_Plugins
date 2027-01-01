@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "dot_chat",
+  "version": "${version}",
+  "name": "Dot Chat",
+  "description": "Chat helper: Hangul input you can see while typing, player heads, smooth animation, a movable chat window and tabs.",
+  "authors": ["Doteuu"],
+  "contact": {
+    "homepage": "https://doteuu.com",
+    "sources": "https://github.com/Doteuu-Graphics/Dot_Plugins",
+    "issues": "https://github.com/Doteuu-Graphics/Dot_Plugins/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.doteuu.dotchat.fabric.DotChatFabric"],
+    "client": ["com.doteuu.dotchat.fabric.DotChatFabricClient"]
+  },
+  "mixins": ["dot_chat.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

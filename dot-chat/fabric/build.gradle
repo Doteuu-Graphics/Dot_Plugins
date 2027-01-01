@@ -10,6 +10,7 @@ sourceSets {
     // plays through the chat in a real game (gradlew :dot-chat:fabric:runChatTest); not part of the mod
     dev {
         java { srcDirs += '../minecraft/src/dev/java' }
+        resources { srcDirs += '../minecraft/src/dev/resources' }
         compileClasspath += main.compileClasspath + main.output
         runtimeClasspath += main.runtimeClasspath + main.output
     }
@@ -30,12 +31,14 @@ processResources {
 loom {
     runs {
         client { programArgs '--username', 'Tester' }
+        // -Prole=keyboard, host or guest plays another part than the usual one
         chatTest {
             client()
             source sourceSets.dev
-            programArgs '--username', 'Tester', '--width', '1280', '--height', '720'
-            runDir 'run/test'
-            if (project.hasProperty('role')) { vmArg "-Ddotchat.role=${project.role}"; runDir "run/${project.role}"; programArgs '--username', project.role == 'guest' ? 'Guest' : 'Tester' }
+            def role = project.findProperty('role') ?: 'test'
+            programArgs '--username', role == 'guest' ? 'Guest' : 'Tester', '--width', '1280', '--height', '720'
+            vmArg "-Ddotchat.role=${role}"
+            runDir "run/${role}"
         }
     }
     mods {

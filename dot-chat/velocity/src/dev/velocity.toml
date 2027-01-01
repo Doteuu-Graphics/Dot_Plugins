@@ -1,0 +1,14 @@
+# For gradlew runVelocity: joins the two games of the network test. Everything stays on this computer.
+config-version = "2.7"
+bind = "127.0.0.1:25598"
+motd = "test"
+show-max-players = 2
+online-mode = false
+force-key-authentication = false
+player-info-forwarding-mode = "none"
+
+[servers]
+world = "127.0.0.1:25599"
+try = ["world"]
+
+[forced-hosts]

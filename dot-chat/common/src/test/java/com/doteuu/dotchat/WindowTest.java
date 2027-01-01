@@ -45,7 +45,16 @@ class WindowTest {
         Space big = new Space(1280, 720, 330, 180, 27);
         Placement corner = Placement.at(310, 180, SCREEN);
         assertEquals(1280 - 330, corner.left(big));
-        assertEquals(180, corner.bottom(big));
+        Placement low = Placement.at(0, 333, SCREEN);
+        assertEquals(720 - 27, low.bottom(big));
+    }
+
+    @Test
+    void movesDownWhenItFillsNearTheTop() {
+        Space oneRow = new Space(640, 360, 330, 9, 27);
+        Placement top = Placement.at(0, 9, oneRow);
+        assertEquals(9, top.bottom(oneRow));
+        assertEquals(90, top.bottom(new Space(640, 360, 330, 90, 27)));
     }
 
     @Test

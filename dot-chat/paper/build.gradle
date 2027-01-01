@@ -9,7 +9,8 @@ repositories {
 }
 dependencies {
     compileOnly "io.papermc.paper:paper-api:${paper_api_version}"
-    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3'
+    testImplementation "io.papermc.paper:paper-api:${paper_api_version}"
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.14.2'
 }
 tasks.withType(JavaCompile).configureEach { options.release = 21 }
 processResources {

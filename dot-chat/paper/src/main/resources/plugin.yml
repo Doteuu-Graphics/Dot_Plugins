@@ -1,0 +1,7 @@
+name: DotChat
+version: '${version}'
+main: com.doteuu.dotchat.paper.DotChatPaper
+api-version: '1.21'
+author: Doteuu
+website: https://doteuu.com
+description: Tells players who have the Dot Chat mod which messages are chat, whispers and notices.

@@ -10,6 +10,7 @@ sourceSets {
     // plays through the chat in a real game (gradlew :dot-chat:neoforge:runChatTest); not part of the mod
     dev {
         java { srcDirs += '../minecraft/src/dev/java' }
+        resources { srcDirs += '../minecraft/src/dev/resources' }
         compileClasspath += main.compileClasspath + main.output
         runtimeClasspath += main.runtimeClasspath + main.output
     }

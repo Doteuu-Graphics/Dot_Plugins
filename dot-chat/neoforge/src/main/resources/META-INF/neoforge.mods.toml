@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "LGPL-3.0-only"
+issueTrackerURL = "https://github.com/Doteuu-Graphics/Dot_Plugins/issues"
+
+[[mods]]
+modId = "dot_chat"
+version = "${version}"
+displayName = "Dot Chat"
+displayURL = "https://doteuu.com"
+authors = "Doteuu"
+description = "Chat helper: Hangul input you can see while typing, player heads, smooth animation, a movable chat window and tabs."
+
+[[mixins]]
+config = "dot_chat.mixins.json"
+
+[[dependencies.dot_chat]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.dot_chat]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

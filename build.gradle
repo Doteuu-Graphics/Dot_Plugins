@@ -28,6 +28,20 @@ subprojects {
     }
 }
 
+// the test game starts in Korean, without sound and without first-run questions
+subprojects {
+    tasks.matching { it.name == 'runChatTest' }.configureEach { task ->
+        doFirst {
+            def options = task.project.file("run/${task.project.findProperty('role') ?: 'test'}/options.txt")
+            if (!options.exists()) {
+                options.parentFile.mkdirs()
+                options.text = ['lang:ko_kr', 'onboardAccessibility:false', 'pauseOnLostFocus:false', 'skipMultiplayerWarning:true',
+                    'tutorialStep:none', 'soundCategory_master:0.0', 'guiScale:2', 'renderDistance:4', ''].join('\n')
+            }
+        }
+    }
+}
+
 // every released jar in one folder
 tasks.register('release', Sync) {
     into layout.buildDirectory.dir('release')

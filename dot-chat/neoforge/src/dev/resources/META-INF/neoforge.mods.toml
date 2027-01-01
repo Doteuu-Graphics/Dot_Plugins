@@ -1,0 +1,12 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "LGPL-3.0-only"
+
+[[mods]]
+modId = "dot_chat_dev"
+version = "1"
+displayName = "Dot Chat test run"
+description = "Uses the chat in a real game. Never shipped."
+
+[[mixins]]
+config = "dot_chat_dev.mixins.json"

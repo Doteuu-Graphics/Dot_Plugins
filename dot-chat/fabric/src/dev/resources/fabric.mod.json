@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "dot_chat_dev",
+  "version": "1",
+  "name": "Dot Chat test run",
+  "description": "Uses the chat in a real game. Never shipped.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.doteuu.dotchat.dev.FabricStart"] },
+  "mixins": ["dot_chat_dev.mixins.json"]
+}

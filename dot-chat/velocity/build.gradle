@@ -15,5 +15,25 @@ dependencies {
     annotationProcessor "com.velocitypowered:velocity-api:${velocity_api_version}"
 }
 tasks.withType(JavaCompile).configureEach { options.release = 17 }
-tasks.named('runVelocity') { velocityVersion(velocity_api_version) }
+// the version in the plugin's annotation
+def buildInfo = tasks.register('buildInfo') {
+    def out = layout.buildDirectory.dir('generated/buildInfo')
+    def v = project.version.toString()
+    inputs.property 'version', v
+    outputs.dir out
+    doLast {
+        def file = out.get().file('com/doteuu/dotchat/velocity/BuildInfo.java').asFile
+        file.parentFile.mkdirs()
+        file.text = "package com.doteuu.dotchat.velocity;\n\nfinal class BuildInfo {\n    static final String VERSION = \"${v}\";\n}\n"
+    }
+}
+sourceSets.main.java.srcDir buildInfo
+
+// a proxy for the network test, reachable from this computer only
+tasks.named('runVelocity') {
+    velocityVersion(velocity_run_version)
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+    jvmArgs '-Dvelocity.packet-decode-logging=true'
+    doFirst { copy { from 'src/dev/velocity.toml'; into 'run' } }
+}
 rootProject.tasks.named('release') { from tasks.named('jar') }
