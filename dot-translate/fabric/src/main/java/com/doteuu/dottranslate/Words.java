@@ -14,7 +14,18 @@ public record Words(Map<String, String> text, Map<String, String> sign, Map<Stri
     public static final String SIGN = "dot_translate.sign.";
     /** A whole page of a book, whatever colours it had. The translation may be a text in the game's JSON form. */
     public static final String PAGE = "dot_translate.page.";
+    /** Takes the place of a translation that is already there, whichever mod or pack it comes from */
+    public static final String KEY = "dot_translate.key.";
     public static final Words NONE = new Words(Map.of(), Map.of(), Map.of());
+
+    /** Puts the better translations where the game looks for them */
+    public static void replace(Map<String, String> language) {
+        Map<String, String> better = new HashMap<>();
+        language.forEach((key, value) -> {
+            if (key.startsWith(KEY)) better.put(key.substring(KEY.length()), value);
+        });
+        language.putAll(better);
+    }
 
     public static Words of(Map<String, String> language) {
         Words words = new Words(new HashMap<>(), new HashMap<>(), new HashMap<>());

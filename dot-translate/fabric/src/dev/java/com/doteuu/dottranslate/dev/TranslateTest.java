@@ -36,6 +36,8 @@ public final class TranslateTest implements ClientModInitializer {
         game.check("other text stays", "Test Nurses", game.client(() -> Component.literal("Test Nurses").getString()));
         game.check("a word inside a sentence", "시험 작가이(가) 씀", game.client(() -> Component.translatable("book.byAuthor", "Test Author").getString()));
 
+        game.check("a translation that is already there", "시험 막대기", game.client(() -> Component.translatable("item.minecraft.stick").getString()));
+
         game.server(() -> {
             ServerPlayer player = game.player("Tester");
             var level = player.serverLevel();

@@ -165,12 +165,14 @@ JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아
 | 키 | 바꾸는 것 |
 | --- | --- |
 | `dot_translate.text.<적힌 글>` | 글 조각이 이것과 똑같으면 어디서나 (이름표, 채팅, 아이템 이름, 대화) |
+| `dot_translate.key.<번역 키>` | 다른 모드나 팩에 이미 있는 번역. 불러오는 순서와 상관없이 이것을 써요 |
 | `dot_translate.sign.<적힌 글>` | 표지판의 한 줄 |
 | `dot_translate.page.<적힌 글>` | 책의 한 쪽 전체. 색과 굵기는 빼고 글자만 적어요. 번역에는 `§` 색 코드나 [JSON 텍스트](https://minecraft.wiki/w/Text_component_format)를 쓸 수 있어요 |
 
 ```json
 {
   "dot_translate.text.Guide": "안내인",
+  "dot_translate.key.item.minecraft.stick": "나뭇가지",
   "dot_translate.sign.Keep out!": "들어오지 마세요!",
   "dot_translate.page.Chapter 1\nThe road north is closed.": "§l1장§r\n북쪽 길은 막혔어요."
 }

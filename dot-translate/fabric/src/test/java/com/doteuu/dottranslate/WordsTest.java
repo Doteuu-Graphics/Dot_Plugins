@@ -3,6 +3,7 @@ package com.doteuu.dottranslate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -18,5 +19,13 @@ class WordsTest {
         assertEquals(Map.of("Only", "전용"), words.sign());
         assertEquals("첫 쪽\n둘째 줄.", words.page().get("Page one\nwith a second line."));
         assertNull(words.text().get("Only"), "a sign's word stays as it is anywhere else");
+    }
+
+    @Test
+    void aBetterTranslationTakesThePlaceOfTheOld() {
+        Map<String, String> language = new HashMap<>(Map.of("item.a", "낡은 이름", "dot_translate.key.item.a", "새 이름", "item.b", "그대로"));
+        Words.replace(language);
+        assertEquals("새 이름", language.get("item.a"));
+        assertEquals("그대로", language.get("item.b"));
     }
 }
