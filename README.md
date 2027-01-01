@@ -8,7 +8,7 @@
 | [도트 챗 (Dot Chat)](#도트-챗) | 한글 입력, 플레이어 얼굴, 부드러운 움직임, 탭, 옮길 수 있는 채팅창 | 1.21.1 | [0.1.0 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-chat-v0.1.0) |
 | [도트 점검 (Dot Maintenance)](#도트-점검) | 점검 전에 화면 가운데에 미리 알리고, 점검하는 동안 정한 사람만 들어오게 하기 | 1.21.1 (Fabric) | [0.1.1 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-maintenance-v0.1.1) |
 | [도트 메일 (Dot Mail)](#도트-메일) | 접속해 있지 않은 사람에게도 아이템을 넣은 메일 보내기 | 1.21.1 (Fabric) | [0.1.1 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-mail-v0.1.1) |
-| [도트 번역 (Dot Translate)](#도트-번역) | 데이터 팩과 구조물에 적힌 이름·표지판·책을 화면에서 번역해 보여 주기 | 1.21.1 (Fabric) | 준비 중 |
+| [도트 번역 (Dot Translate)](#도트-번역) | 데이터 팩과 구조물에 적힌 이름·표지판·책을 화면에서 번역해 보여 주기 | 1.21.1 (Fabric) | [0.1.0 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-translate-v0.1.0) |
 
 ---
 
