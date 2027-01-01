@@ -59,6 +59,64 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dot-maintenance",
+      "name": "Dot Maintenance",
+      "nameKo": "도트 점검",
+      "summary": "점검 전에 화면 가운데에 미리 알리고, 점검하는 동안 운영자와 정한 사람만 들어오게 하는 서버 모드",
+      "license": "LGPL-3.0-only",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "server",
+              "name": "dot-maintenance-fabric-0.1.0+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-maintenance-v0.1.0/dot-maintenance-fabric-0.1.0+1.21.1.jar",
+              "size": 68117,
+              "sha256": "ae3cc1b7e8ae82cd5ea988ed809fde7da604cfe78192268c0fad3333143110a5",
+              "sha512": "f0a7e96c80cfbb14d95d3ffc1b1e46d3ee61157f800bc7a4afe0f11b82331d693905339c05b11a99e6c1a9cd74b109c50720e054e594d37604a4e8a5262de8be",
+              "requires": [
+                "P7dR8mSH"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dot-mail",
+      "name": "Dot Mail",
+      "nameKo": "도트 메일",
+      "summary": "접속해 있지 않은 사람에게도 아이템을 넣은 메일을 보내고, 나중에 메일함에서 받게 하는 서버 모드",
+      "license": "LGPL-3.0-only",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "server",
+              "name": "dot-mail-fabric-0.1.0+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-mail-v0.1.0/dot-mail-fabric-0.1.0+1.21.1.jar",
+              "size": 98342,
+              "sha256": "615443faa21ca2db67eb37561fb03ded85b10878de80e5d49ebda2fb3db708f5",
+              "sha512": "c3616d4ac11fb74cdf4df4b065242d357d0bbf3d6d213411a155f6fdb92e7e6b4e68328db92139c7e59a6672732bf35c550a8a2bbbbaf767f116f50b5490e6f8",
+              "requires": [
+                "P7dR8mSH"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
