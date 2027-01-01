@@ -1,0 +1,78 @@
+package com.doteuu.dottranslate.dev;
+
+import static com.doteuu.testkit.Game.MC;
+
+import com.doteuu.testkit.Game;
+import java.util.List;
+import java.util.concurrent.locks.LockSupport;
+import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+
+public final class TranslateTest implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        // the title screen counts only once the first loading is over
+        Thread.ofPlatform().daemon().start(() -> {
+            while (Minecraft.getInstance() == null || !Minecraft.getInstance().isGameLoadFinished()) LockSupport.parkNanos(50_000_000);
+            Game.start(TranslateTest::play);
+        });
+    }
+
+    private static void play(Game game) throws Exception {
+        game.newWorld(GameType.CREATIVE);
+        game.check("a written out name is shown in Korean", "시험 간호사", game.client(() -> Component.literal("Test Nurse").getString()));
+        game.check("the server still sees what was written", "Test Nurse", game.server(() -> Component.literal("Test Nurse").getString()));
+        game.check("other text stays", "Test Nurses", game.client(() -> Component.literal("Test Nurses").getString()));
+        game.check("a word inside a sentence", "시험 작가이(가) 씀", game.client(() -> Component.translatable("book.byAuthor", "Test Author").getString()));
+
+        game.server(() -> {
+            ServerPlayer player = game.player("Tester");
+            var level = player.serverLevel();
+            BlockPos at = player.blockPosition().south(2).above();
+            level.setBlockAndUpdate(at, Blocks.OAK_SIGN.defaultBlockState().setValue(net.minecraft.world.level.block.StandingSignBlock.ROTATION, 8));
+            SignBlockEntity sign = (SignBlockEntity) level.getBlockEntity(at);
+            sign.updateText(text -> text.setMessage(1, Component.literal("Test Only"))
+                .setMessage(2, Component.empty().append(Component.literal("⚠ ")).append(Component.literal("TEST ").withStyle(s -> s.withColor(0xff0000))).append("⚠")), true);
+            var villager = EntityType.VILLAGER.create(level);
+            villager.setNoAi(true);
+            villager.setCustomName(Component.literal("Test Nurse"));
+            villager.setCustomNameVisible(true);
+            villager.moveTo(at.getX() + 1.5, at.getY() - 1, at.getZ() + 1.5, 180, 0);
+            level.addFreshEntity(villager);
+            player.teleportTo(level, player.getX(), player.getY(), player.getZ(), 0, 0);
+            return null;
+        });
+        game.pause(2500);
+        game.shot("sign-and-name");
+        game.check("the sign keeps its text", "Test Only", game.server(() -> {
+            BlockPos at = game.player("Tester").blockPosition().south(2).above();
+            return ((SignBlockEntity) game.player("Tester").serverLevel().getBlockEntity(at)).getFrontText().getMessage(1, false).getString();
+        }));
+
+        List<Component> pages = List.of(Component.literal("§l001:§r Test\nFirst page."),
+            Component.literal("The path to ").append(Component.literal("Test").withStyle(s -> s.withColor(0x00aaaa))).append(" is open."),
+            Component.literal("Not translated."));
+        var access = new BookViewScreen.BookAccess(pages);
+        game.check("a page", "§l001:§r 시험\n첫 쪽이에요.", game.client(() -> access.getPage(0).getString()));
+        game.check("a page of several colours", "시험 지방으로 가는 길이 열렸어요.", game.client(() -> access.getPage(1).getString()));
+        game.check("another page stays", "Not translated.", game.client(() -> access.getPage(2).getString()));
+        game.open(new BookViewScreen(access));
+        game.run(() -> ((BookViewScreen) MC.screen).setPage(1));
+        game.pause(300);
+        game.shot("book");
+        ItemStack named = new ItemStack(Items.PAPER);
+        named.set(DataComponents.ITEM_NAME, Component.literal("Test Nurse"));
+        game.check("an item's name", "시험 간호사", game.client(() -> named.getHoverName().getString()));
+    }
+}

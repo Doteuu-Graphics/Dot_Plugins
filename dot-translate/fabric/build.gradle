@@ -1,0 +1,43 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' }
+version = "${dot_translate_version}+${minecraft_version}"
+base { archivesName = 'dot-translate-fabric' }
+
+sourceSets {
+    // a real game that looks at names, signs and books: gradlew :dot-translate:fabric:runTranslateTest
+    dev {
+        java { srcDirs += '../../testkit/java' }
+        resources { srcDirs += '../../testkit/resources' }
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // language files of mods are read by this one; only for the test game
+    modLocalRuntime "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('fabric.mod.json') { expand version: v }
+}
+loom {
+    runs {
+        translateTest {
+            client()
+            source sourceSets.dev
+            programArgs '--username', 'Tester', '--width', '1280', '--height', '720'
+            vmArgs '-Xmx2G'
+            runDir 'run/host'
+        }
+    }
+    mods {
+        dot_translate { sourceSet sourceSets.main }
+        dot_translate_dev { sourceSet sourceSets.dev }
+    }
+}
+rootProject.tasks.named('release') { from tasks.named('remapJar') }

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "dot_translate_dev",
+  "version": "1",
+  "name": "Dot Translate test run",
+  "description": "Looks at names, signs and books in a real game. Never shipped.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.doteuu.dottranslate.dev.TranslateTest"] },
+  "mixins": ["testkit.mixins.json"]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "dot-translate",
+  "name": "Dot Translate",
+  "nameKo": "도트 번역",
+  "summary": "데이터 팩과 구조물에 영어로 적혀 있는 이름, 표지판, 책을 플레이어 화면에서 번역해 보여 주는 모드",
+  "license": "LGPL-3.0-only",
+  "gameVersions": ["1.21.1"],
+  "files": {
+    "fabric": { "side": "client", "requires": [] }
+  }
+}

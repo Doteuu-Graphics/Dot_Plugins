@@ -8,6 +8,7 @@
 | [도트 챗 (Dot Chat)](#도트-챗) | 한글 입력, 플레이어 얼굴, 부드러운 움직임, 탭, 옮길 수 있는 채팅창 | 1.21.1 | [0.1.0 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-chat-v0.1.0) |
 | [도트 점검 (Dot Maintenance)](#도트-점검) | 점검 전에 화면 가운데에 미리 알리고, 점검하는 동안 정한 사람만 들어오게 하기 | 1.21.1 (Fabric) | [0.1.1 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-maintenance-v0.1.1) |
 | [도트 메일 (Dot Mail)](#도트-메일) | 접속해 있지 않은 사람에게도 아이템을 넣은 메일 보내기 | 1.21.1 (Fabric) | [0.1.1 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-mail-v0.1.1) |
+| [도트 번역 (Dot Translate)](#도트-번역) | 데이터 팩과 구조물에 적힌 이름·표지판·책을 화면에서 번역해 보여 주기 | 1.21.1 (Fabric) | 준비 중 |
 
 ---
 
@@ -139,6 +140,7 @@ JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아
 | `:dot-chat:velocity:runVelocity`, `-Prole=host`, `-Prole=guest` | 셋을 함께 켜면 Velocity를 거쳐 두 사람이 접속하는 시험. 이 컴퓨터 안에서만 연결돼요 |
 | `./gradlew :dot-maintenance:fabric:runServerTest -Prole=host`, `-Prole=guest` | 둘을 함께 켜면 두 사람으로 점검을 처음부터 끝까지 겪어 보는 시험. 이 컴퓨터 안에서만 연결돼요 |
 | `./gradlew :dot-mail:fabric:runMailTest -Prole=host`, `-Prole=guest` | 같은 방법으로 메일을 보내고 받는 시험. 두 시험 모두 이름을 `runReleaseTest`로 바꾸면 배포할 jar로 해요 |
+| `./gradlew :dot-translate:fabric:runTranslateTest` | 게임을 켜고 이름표·표지판·책·아이템 이름이 번역되어 보이는지 보는 시험. 결과와 화면은 `dot-translate/fabric/run/host/test` |
 
 새 버전을 배포할 때는 `./gradlew build` 뒤에 `python -I tools/make_index.py <모드>`로 `index.json`에 버전을 넣고,
 `build/release`에서 그 모드의 **바로 그 파일들**을 `<모드>-v<버전>` 태그의 릴리스에 올려요.
@@ -148,3 +150,28 @@ JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아
 도트 챗은 caramelChat, Chat Heads, Chat Animation에서 아이디어를 얻었지만 코드와 그림은 모두 새로 만들었어요([NOTICE](NOTICE)).
 
 마인크래프트 공식 제품이 아니며, Mojang이나 Microsoft와 관련이 없어요.
+
+---
+
+## 도트 번역
+
+모드의 글은 언어 파일로 번역할 수 있지만, 데이터 팩의 트레이너 이름이나 구조물 안의 표지판과 책처럼 **영어로 그대로 적힌 글**은 그럴 수 없어요.
+도트 번역은 그런 글을 게임이 화면에 보여 줄 때 번역으로 바꿔 줘요.
+
+- **플레이어만 넣으면 돼요.** 서버와 데이터 팩은 고치지 않아요. 저장된 글도 그대로라서, 이미 만들어진 지형의 책과 표지판에도 바로 적용되고 모드를 빼면 원래대로 보여요.
+- **번역은 언어 파일에 적어요.** 리소스 팩이나 모드의 `assets/<아무 이름>/lang/ko_kr.json`에 아래 키로 넣어요. 다른 언어도 그 언어 파일에 같은 방법으로 넣으면 돼요.
+- 모드에는 번역이 들어 있지 않아요.
+
+| 키 | 바꾸는 것 |
+| --- | --- |
+| `dot_translate.text.<적힌 글>` | 글 조각이 이것과 똑같으면 어디서나 (이름표, 채팅, 아이템 이름, 대화) |
+| `dot_translate.sign.<적힌 글>` | 표지판의 한 줄 |
+| `dot_translate.page.<적힌 글>` | 책의 한 쪽 전체. 색과 굵기는 빼고 글자만 적어요. 번역에는 `§` 색 코드나 [JSON 텍스트](https://minecraft.wiki/w/Text_component_format)를 쓸 수 있어요 |
+
+```json
+{
+  "dot_translate.text.Guide": "안내인",
+  "dot_translate.sign.Keep out!": "들어오지 마세요!",
+  "dot_translate.page.Chapter 1\nThe road north is closed.": "§l1장§r\n북쪽 길은 막혔어요."
+}
+```

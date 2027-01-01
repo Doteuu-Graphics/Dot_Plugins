@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "dot_translate",
+  "version": "${version}",
+  "name": "Dot Translate",
+  "description": "Shows text that maps, data packs and mods wrote out (names, signs, books) in your language, from the language files of a resource pack.",
+  "authors": ["Doteuu"],
+  "contact": {
+    "homepage": "https://doteuu.com",
+    "sources": "https://github.com/Doteuu-Graphics/Dot_Plugins",
+    "issues": "https://github.com/Doteuu-Graphics/Dot_Plugins/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "environment": "client",
+  "mixins": ["dot_translate.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
