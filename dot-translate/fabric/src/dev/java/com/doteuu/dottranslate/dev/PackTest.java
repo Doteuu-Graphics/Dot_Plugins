@@ -138,6 +138,7 @@ final class PackTest {
             case "shot" -> game.shot(words[1]);
             case "names" -> game.say("ok around: " + game.client(() -> near().stream().map(e -> e.getType().getDescription().getString() + " = " + e.getName().getString()).toList()));
             case "held" -> game.say("ok in the hand: " + game.client(() -> MC.player.getMainHandItem().getHoverName().getString()));
+            case "key" -> game.say("ok " + words[1] + " = " + game.client(() -> net.minecraft.network.chat.Component.translatable(words[1]).getString()));
             case "talk" -> game.run(() -> MC.gameMode.interact(MC.player, near().getFirst(), InteractionHand.MAIN_HAND));
             case "book" -> {
                 var book = game.client(() -> BookViewScreen.BookAccess.fromItem(MC.player.getMainHandItem()));
