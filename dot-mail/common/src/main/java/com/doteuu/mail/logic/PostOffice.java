@@ -126,6 +126,23 @@ public final class PostOffice {
         return gone;
     }
 
+    /**
+     * For a player whose own record is missing altogether, as after the server ran without this mod: what is known here
+     * of their letters. Somebody who has emptied a letter must not get its items a second time.
+     */
+    public Taken remembered(UUID player) {
+        Taken taken = Taken.NOTHING;
+        for (Letter l : letters.values()) {
+            if (l.readers.contains(player)) {
+                taken = taken.reading(l.mail);
+            }
+            if (l.takers.contains(player)) {
+                taken = taken.taking(l.mail, l.mail.items().stream().map(Mail.Attachment::count).toList());
+            }
+        }
+        return taken;
+    }
+
     /** Brings the numbers in line with what the player's own record says. */
     public void count(UUID player, Taken taken) {
         for (Letter l : letters.values()) {

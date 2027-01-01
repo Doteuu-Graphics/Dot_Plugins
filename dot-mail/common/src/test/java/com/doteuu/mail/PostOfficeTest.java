@@ -150,6 +150,21 @@ class PostOfficeTest {
     }
 
     @Test
+    void aLostRecordIsMadeAgain() throws IOException {
+        put("a", EXAMPLE);
+        put("b", EXAMPLE);
+        office.collect(T);
+        Mail a = office.mailbox(ALEX, T).stream().filter(m -> m.id().equals("a")).findAny().orElseThrow();
+        office.count(ALEX, Taken.NOTHING.reading(a).taking(a, List.of(16)));
+        office.saveIfNeeded();
+        restart();
+        Taken again = office.remembered(ALEX);
+        assertTrue(again.empty(a) && again.hasRead(a));
+        assertFalse(again.empty(office.mailbox(ALEX, T).stream().filter(m -> m.id().equals("b")).findAny().orElseThrow()), "the other one waits");
+        assertEquals(Taken.NOTHING, office.remembered(STEVE));
+    }
+
+    @Test
     void theStateIsNotWrittenMoreThanEveryFiveSeconds() throws IOException {
         office.tell(T);
         Path state = folder.resolve("dot/mail/state.json");

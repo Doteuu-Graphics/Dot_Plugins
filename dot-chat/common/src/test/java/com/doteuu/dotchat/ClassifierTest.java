@@ -65,6 +65,18 @@ class ClassifierTest {
         assertEquals(ALEX, plain("알렉스: hi").sender());
     }
 
+    /** Names with colours, or with a space at the end, are longer than what is left of them in the line. */
+    @Test
+    void namesAreLookedForAsTheyAreShown() {
+        for (String shown : List.of("Steve ", "§a[VIP] §fSteve", "§l§6Steve§r ")) {
+            List<Player> players = List.of(new Player(STEVE, "steve_real", shown), new Player(ALEX, "Alex", null));
+            for (String line : List.of(shown + ": hi", "<" + shown.trim() + "> hi")) {
+                assertEquals(STEVE, Classifier.classify(new Message(line, null, null, null, null), null, players).sender(), line);
+            }
+            assertNull(Classifier.classify(new Message(shown, null, null, null, null), null, players).sender(), "nothing said");
+        }
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {
         "[Steve -> me] hi", "[me -> Steve] hi", "[VIP Steve → 나] 안녕", "From Steve: hi", "To Steve: hi",

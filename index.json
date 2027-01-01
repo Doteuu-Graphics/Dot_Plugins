@@ -9,6 +9,56 @@
       "license": "LGPL-3.0-only",
       "versions": [
         {
+          "version": "0.1.1",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "both",
+              "name": "dot-chat-fabric-0.1.1+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.1/dot-chat-fabric-0.1.1+1.21.1.jar",
+              "size": 118479,
+              "sha256": "0a2e15b38ea9fb83dd2b12ef18ee40e753a8d71de45cd6c69a336584fd827e64",
+              "sha512": "b96f798bd5145abeb09f2f5b479ece57d4a7b46d5be50a36a6c335623c371a2678edbfd40faf1a3ef59d667db06901d1088e7488d0a618b3019958251993db57",
+              "requires": [
+                "P7dR8mSH"
+              ]
+            },
+            {
+              "kind": "neoforge",
+              "side": "both",
+              "name": "dot-chat-neoforge-0.1.1+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.1/dot-chat-neoforge-0.1.1+1.21.1.jar",
+              "size": 117320,
+              "sha256": "937a327d2d06857bfc43cb63697aa7417ae2217b13b04c6765f4485ae3701836",
+              "sha512": "ef8e8e5ec9bbbb5e13cfdaa8bd74401c8f722429a2faee67c3644817a7dcea2ec32da8caeeb8b819134faa6b44872062ab8e3b23e3bcbb54280cc0a3fe336795",
+              "requires": []
+            },
+            {
+              "kind": "paper",
+              "side": "server",
+              "name": "dot-chat-paper-0.1.1+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.1/dot-chat-paper-0.1.1+1.21.1.jar",
+              "size": 58617,
+              "sha256": "a27e335fdfff43d440b4a3a193c1d366e2c5be00807e112ce8499ba050e8f656",
+              "sha512": "5b3d55951b4293f5f24ecbfba6f1b5447b6dd6492bd5901647faf824ed93f1439f46e744647573f1c3c2ad18d39043df5b8dd79007b3adb0b7abca63bca157d9",
+              "requires": []
+            },
+            {
+              "kind": "velocity",
+              "side": "server",
+              "name": "dot-chat-velocity-0.1.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-chat-v0.1.1/dot-chat-velocity-0.1.1.jar",
+              "size": 59228,
+              "sha256": "94b9208cfbb49470b1515ddad93b2a52f11c188097c7823eccd2aadd8a653d38",
+              "sha512": "3b60366d80a01800249f59bab3da8367ccd917d1bacf437d85845dc4495d7fc160d7b372856811178d0617a96ae50f57dbe57f5963eb7a8e2fec3f181436a306",
+              "requires": []
+            }
+          ]
+        },
+        {
           "version": "0.1.0",
           "gameVersions": [
             "1.21.1"
@@ -117,6 +167,26 @@
       "license": "LGPL-3.0-only",
       "versions": [
         {
+          "version": "0.1.2",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "server",
+              "name": "dot-mail-fabric-0.1.2+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-mail-v0.1.2/dot-mail-fabric-0.1.2+1.21.1.jar",
+              "size": 99137,
+              "sha256": "237e588f901a72d61e41991f7ec96516dccb133ec4befe5241ab7698929bd9dc",
+              "sha512": "c71b1d22cbaeacb7709c8cb56a531f059249f0dc55dfb93bee875f80e05314764847e048262ea9689a16fc2b55f4ce725c928df0c212a426a6acb517552fefc8",
+              "requires": [
+                "P7dR8mSH"
+              ]
+            }
+          ]
+        },
+        {
           "version": "0.1.1",
           "gameVersions": [
             "1.21.1"
@@ -165,6 +235,24 @@
       "summary": "데이터 팩과 구조물에 영어로 적혀 있는 이름, 표지판, 책을 플레이어 화면에서 번역해 보여 주는 모드",
       "license": "LGPL-3.0-only",
       "versions": [
+        {
+          "version": "0.1.1",
+          "gameVersions": [
+            "1.21.1"
+          ],
+          "files": [
+            {
+              "kind": "fabric",
+              "side": "client",
+              "name": "dot-translate-fabric-0.1.1+1.21.1.jar",
+              "url": "https://github.com/Doteuu-Graphics/Dot_Plugins/releases/download/dot-translate-v0.1.1/dot-translate-fabric-0.1.1+1.21.1.jar",
+              "size": 41861,
+              "sha256": "d3f5fda2c13cd2720ad25adfacd3deb29c8157a2902a2f66e6cea661293990b6",
+              "sha512": "831c69314fb488ea197ac9bc9e9a5b23e03b41f6a2afd7c451e14f6edcf20a1cd9709e731ce281fb1c8d73ebeec6f3f91c8192a3c588f55680524977e0205a67",
+              "requires": []
+            }
+          ]
+        },
         {
           "version": "0.1.0",
           "gameVersions": [

@@ -43,9 +43,9 @@ final class Mailbox implements MailApi {
 
     void joined(ServerPlayer player) {
         office.joined(player.getUUID(), player.getGameProfile().getName());
-        Taken taken = taken(player);
+        Taken taken = player.hasAttached(TAKEN) ? taken(player) : office.remembered(player.getUUID());
         Taken rest = taken.without(office.gone());
-        if (rest != taken) {
+        if (rest != taken(player)) {
             player.setAttached(TAKEN, rest);
         }
         office.count(player.getUUID(), rest);

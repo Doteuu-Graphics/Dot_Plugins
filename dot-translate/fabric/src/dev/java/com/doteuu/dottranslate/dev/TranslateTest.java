@@ -7,12 +7,19 @@ import java.util.List;
 import java.util.concurrent.locks.LockSupport;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
+import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.client.gui.screens.inventory.SignEditScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -75,6 +82,38 @@ public final class TranslateTest implements ClientModInitializer {
         game.run(() -> ((BookViewScreen) MC.screen).setPage(1));
         game.pause(300);
         game.shot("book");
+        // what is edited is the text as it was written; an open book pauses the game
+        game.open(null);
+        game.server(() -> {
+            ServerPlayer player = game.player("Tester");
+            BlockPos at = player.blockPosition().south(2).above();
+            ((SignBlockEntity) player.serverLevel().getBlockEntity(at)).updateText(text -> text.setMessage(0, Component.literal("Test Nurse")), true);
+            ItemStack renamed = new ItemStack(Items.PAPER);
+            renamed.set(DataComponents.CUSTOM_NAME, Component.literal("Test Nurse"));
+            player.getInventory().setItem(9, renamed);
+            return null;
+        });
+        game.until("the sign on this side", 10, () -> MC.level.getBlockEntity(MC.player.blockPosition().south(2).above()) instanceof SignBlockEntity sign
+            && !sign.getFrontText().getMessage(0, false).getString().isEmpty());
+        game.check("a sign is edited as it was written", "Test Nurse", game.client(() -> {
+            BlockPos at = MC.player.blockPosition().south(2).above();
+            var screen = new SignEditScreen((SignBlockEntity) MC.level.getBlockEntity(at), true, false);
+            for (var field : AbstractSignEditScreen.class.getDeclaredFields()) {
+                if (field.getType() == String[].class) {
+                    field.setAccessible(true);
+                    return ((String[]) field.get(screen))[0];
+                }
+            }
+            return null;
+        }));
+        game.server(() -> game.player("Tester").openMenu(new SimpleMenuProvider((id, bag, p) -> new AnvilMenu(id, bag), Component.literal("anvil"))));
+        game.until("the anvil", 10, () -> MC.screen instanceof AnvilScreen);
+        game.run(() -> MC.gameMode.handleInventoryMouseClick(MC.player.containerMenu.containerId, 3, 0, ClickType.QUICK_MOVE, MC.player));
+        game.pause(500);
+        game.check("an item is renamed from the name it has", "Test Nurse", game.client(() -> MC.screen.children().stream()
+            .filter(EditBox.class::isInstance).map(w -> ((EditBox) w).getValue()).findAny().orElse("no box")));
+        game.shot("anvil");
+        game.run(() -> MC.player.closeContainer());
         ItemStack named = new ItemStack(Items.PAPER);
         named.set(DataComponents.ITEM_NAME, Component.literal("Test Nurse"));
         game.check("an item's name", "시험 간호사", game.client(() -> named.getHoverName().getString()));

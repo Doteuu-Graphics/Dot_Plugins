@@ -43,10 +43,15 @@ public final class DotTranslate {
         return RenderSystem.isOnRenderThread() ? whole(page, words()::pageFor) : page;
     }
 
-    private static Component whole(Component shown, Function<String, String> translations) {
+    /** What a player may change and send back: as it was written, or the translation would be stored for everybody. */
+    public static String written(Component text) {
         StringBuilder written = new StringBuilder();
-        write(shown, written);
-        String translated = translations.apply(written.toString());
+        write(text, written);
+        return written.toString();
+    }
+
+    private static Component whole(Component shown, Function<String, String> translations) {
+        String translated = translations.apply(written(shown));
         if (translated == null) return shown;
         if (translated.startsWith("[") || translated.startsWith("{")) {
             try {

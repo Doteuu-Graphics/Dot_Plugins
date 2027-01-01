@@ -2,6 +2,6 @@
   "required": true,
   "package": "com.doteuu.dottranslate.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["BookAccessMixin", "ClientLanguageAccessor", "ClientLanguageMixin", "I18nAccessor", "LiteralContentsMixin", "SignTextMixin", "TranslatableContentsMixin"],
+  "client": ["AnvilScreenMixin", "BookAccessMixin", "ClientLanguageAccessor", "ClientLanguageMixin", "I18nAccessor", "LiteralContentsMixin", "SignEditScreenMixin", "SignTextMixin", "TranslatableContentsMixin"],
   "injectors": { "defaultRequire": 1 }
 }

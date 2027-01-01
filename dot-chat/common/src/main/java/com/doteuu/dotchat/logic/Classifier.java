@@ -119,14 +119,16 @@ public final class Classifier {
         int length = 0;
         for (Player p : players) {
             for (String name : p.shownName == null ? List.of(p.name) : List.of(p.name, p.shownName)) {
-                int i = wordAt(line, Fingerprint.normalize(name));
-                if (i < 0 || i > at || i == at && name.length() <= length) {
+                // a shown name may have colours or spaces that the line has lost
+                String plain = Fingerprint.normalize(name);
+                int i = wordAt(line, plain);
+                if (i < 0 || i > at || i == at && plain.length() <= length) {
                     continue;
                 }
-                if (!mustSpeak || SAYS.matcher(line.substring(i + name.length())).matches()) {
+                if (!mustSpeak || SAYS.matcher(line.substring(i + plain.length())).matches()) {
                     found = p.id;
                     at = i;
-                    length = name.length();
+                    length = plain.length();
                 }
             }
         }

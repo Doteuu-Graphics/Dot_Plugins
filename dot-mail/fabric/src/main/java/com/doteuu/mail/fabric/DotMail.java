@@ -6,9 +6,9 @@ import com.doteuu.mail.logic.PostOffice;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.Instant;
-import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -27,7 +27,8 @@ public final class DotMail implements ModInitializer {
     public static final Mailbox API = new Mailbox();
     /** A greeting right when the world appears is read by nobody. */
     private static final int GREET_AFTER = 60;
-    private static final Set<UUID> GREET = new HashSet<>();
+    /** Somebody leaving is told on a network thread. */
+    private static final Set<UUID> GREET = ConcurrentHashMap.newKeySet();
 
     @Override
     public void onInitialize() {
