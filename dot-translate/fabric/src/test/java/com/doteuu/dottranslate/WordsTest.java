@@ -22,6 +22,15 @@ class WordsTest {
     }
 
     @Test
+    void aPageCanBeNamedByItsMark() {
+        // printf 'Page one' | sha256sum
+        Words words = Words.of(Map.of("dot_translate.page.#28e0625eda76aa62", "첫 쪽"));
+        assertEquals("첫 쪽", words.pageFor("Page one"));
+        assertNull(words.pageFor("Page two"));
+        assertNull(Words.NONE.pageFor("Page one"));
+    }
+
+    @Test
     void aBetterTranslationTakesThePlaceOfTheOld() {
         Map<String, String> language = new HashMap<>(Map.of("item.a", "낡은 이름", "dot_translate.key.item.a", "새 이름", "item.b", "그대로"));
         Words.replace(language);

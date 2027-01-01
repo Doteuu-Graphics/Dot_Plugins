@@ -25,7 +25,7 @@ public final class TranslateTest implements ClientModInitializer {
         // the title screen counts only once the first loading is over
         Thread.ofPlatform().daemon().start(() -> {
             while (Minecraft.getInstance() == null || !Minecraft.getInstance().isGameLoadFinished()) LockSupport.parkNanos(50_000_000);
-            Game.start(TranslateTest::play);
+            Game.start(Boolean.getBoolean("test.pack") ? PackTest::play : TranslateTest::play);
         });
     }
 
@@ -36,6 +36,8 @@ public final class TranslateTest implements ClientModInitializer {
         game.check("other text stays", "Test Nurses", game.client(() -> Component.literal("Test Nurses").getString()));
         game.check("a word inside a sentence", "시험 작가이(가) 씀", game.client(() -> Component.translatable("book.byAuthor", "Test Author").getString()));
 
+        game.check("a text for a key nobody translated", "시험 간호사", game.client(() -> Component.translatableWithFallback("test.nobody", "Test Nurse").getString()));
+        game.check("a key that is translated stays", "시험 막대기", game.client(() -> Component.translatableWithFallback("item.minecraft.stick", "Test Nurse").getString()));
         game.check("a translation that is already there", "시험 막대기", game.client(() -> Component.translatable("item.minecraft.stick").getString()));
 
         game.server(() -> {

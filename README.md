@@ -141,6 +141,7 @@ JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아
 | `./gradlew :dot-maintenance:fabric:runServerTest -Prole=host`, `-Prole=guest` | 둘을 함께 켜면 두 사람으로 점검을 처음부터 끝까지 겪어 보는 시험. 이 컴퓨터 안에서만 연결돼요 |
 | `./gradlew :dot-mail:fabric:runMailTest -Prole=host`, `-Prole=guest` | 같은 방법으로 메일을 보내고 받는 시험. 두 시험 모두 이름을 `runReleaseTest`로 바꾸면 배포할 jar로 해요 |
 | `./gradlew :dot-translate:fabric:runTranslateTest` | 게임을 켜고 이름표·표지판·책·아이템 이름이 번역되어 보이는지 보는 시험. 결과와 화면은 `dot-translate/fabric/run/host/test` |
+| `./gradlew :dot-translate:fabric:runPack -Ppack=<게임 폴더>` | 배포할 jar를 모드팩 전체와 함께 켜고, 모든 구조물의 이름·표지판·책에서 번역이 없는 글을 찾아 그 폴더의 `test/left.txt`에 적어요. 팩의 게임 폴더를 복사해서 쓰세요 |
 
 새 버전을 배포할 때는 `./gradlew build` 뒤에 `python -I tools/make_index.py <모드>`로 `index.json`에 버전을 넣고,
 `build/release`에서 그 모드의 **바로 그 파일들**을 `<모드>-v<버전>` 태그의 릴리스에 올려요.
@@ -168,6 +169,7 @@ JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아
 | `dot_translate.key.<번역 키>` | 다른 모드나 팩에 이미 있는 번역. 불러오는 순서와 상관없이 이것을 써요 |
 | `dot_translate.sign.<적힌 글>` | 표지판의 한 줄 |
 | `dot_translate.page.<적힌 글>` | 책의 한 쪽 전체. 색과 굵기는 빼고 글자만 적어요. 번역에는 `§` 색 코드나 [JSON 텍스트](https://minecraft.wiki/w/Text_component_format)를 쓸 수 있어요 |
+| `dot_translate.page.#<지문>` | 같은 기능인데, 원문을 팩에 싣고 싶지 않을 때. 지문은 그 쪽 글자(UTF-8)의 SHA-256 앞 16자리예요 |
 
 ```json
 {

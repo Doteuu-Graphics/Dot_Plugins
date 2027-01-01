@@ -1,11 +1,12 @@
 package com.doteuu.dottranslate;
 
 import com.doteuu.dottranslate.mixin.ClientLanguageAccessor;
+import com.doteuu.dottranslate.mixin.I18nAccessor;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.serialization.JsonOps;
-import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -27,19 +28,25 @@ public final class DotTranslate {
         return words().text().getOrDefault(written, written);
     }
 
+    /** The translation of a text that is only shown because the language has no such key, or null */
+    public static String fallback(String key, String written) {
+        if (written == null || !RenderSystem.isOnRenderThread()) return null;
+        String translated = words().text().get(written);
+        return translated == null || Language.getInstance().has(key) ? null : translated;
+    }
+
     public static Component sign(Component line) {
-        return whole(line, RenderSystem.isOnRenderThread() ? words().sign() : Map.of());
+        return RenderSystem.isOnRenderThread() ? whole(line, words().sign()::get) : line;
     }
 
     public static Component page(Component page) {
-        return whole(page, RenderSystem.isOnRenderThread() ? words().page() : Map.of());
+        return RenderSystem.isOnRenderThread() ? whole(page, words()::pageFor) : page;
     }
 
-    private static Component whole(Component shown, Map<String, String> translations) {
-        if (translations.isEmpty()) return shown;
+    private static Component whole(Component shown, Function<String, String> translations) {
         StringBuilder written = new StringBuilder();
         write(shown, written);
-        String translated = translations.get(written.toString());
+        String translated = translations.apply(written.toString());
         if (translated == null) return shown;
         if (translated.startsWith("[") || translated.startsWith("{")) {
             try {
@@ -65,7 +72,8 @@ public final class DotTranslate {
     }
 
     private static Words words() {
-        Language now = Language.getInstance();
+        // not Language.getInstance(): a mod may have put a language of its own there (Server Translations API does)
+        Language now = I18nAccessor.dot_translate$language();
         if (now != read) {
             words = now instanceof ClientLanguage language ? Words.of(((ClientLanguageAccessor) language).dot_translate$storage()) : Words.NONE;
             read = now;

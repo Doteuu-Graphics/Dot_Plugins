@@ -40,4 +40,23 @@ loom {
         dot_translate_dev { sourceSet sourceSets.dev }
     }
 }
+// the jar people get, next to a whole modpack: gradlew runPack -Ppack=<a game folder with the pack in it>
+tasks.register('devJar', Jar) {
+    from sourceSets.dev.output
+    archiveClassifier = 'dev-test'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+tasks.register('remapDevJar', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn 'devJar'
+    inputFile = tasks.named('devJar').flatMap { it.archiveFile }
+    classpath.from sourceSets.dev.compileClasspath
+    archiveClassifier = 'dev-test-remapped'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+tasks.register('runPack', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.from tasks.named('remapDevJar')
+    if (project.hasProperty('pack')) runDir = file(project.pack)
+    jvmArgs.addAll '-Xmx8G', '-Dtest.pack=true'
+    programArgs.addAll '--username', 'Tester', '--width', '1600', '--height', '900'
+}
 rootProject.tasks.named('release') { from tasks.named('remapJar') }
