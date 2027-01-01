@@ -32,7 +32,7 @@ subprojects {
 subprojects {
     tasks.matching { it.name in ['runChatTest', 'runReleaseTest', 'runServerTest', 'runMailTest'] }.configureEach { task ->
         def role = task.project.findProperty('role')
-        def folder = task.name == 'runReleaseTest' ? (task.project.hasProperty('others') ? 'others' : 'release')
+        def folder = task.name == 'runReleaseTest' && !role ? (task.project.hasProperty('others') ? 'others' : 'release')
             : role ?: (task.name == 'runChatTest' ? 'test' : 'host')
         doFirst {
             def options = task.project.file("run/${folder}/options.txt")

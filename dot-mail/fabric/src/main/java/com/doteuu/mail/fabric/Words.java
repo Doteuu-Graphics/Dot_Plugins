@@ -32,7 +32,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
  * the installed mods, and the game's own Korean ones come from Mojang once and are kept.
  */
 final class Words {
-    private static final Pattern SLOT = Pattern.compile("%(?:(\\d+)\\$)?([%s])");
+    private static final Pattern SLOT = Pattern.compile("%(?:(\\d+)\\$)?([%sd])");
     private static final String VERSIONS = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
 
     private final Map<String, String> texts = new HashMap<>();

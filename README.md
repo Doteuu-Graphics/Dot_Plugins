@@ -6,6 +6,8 @@
 | 이름 | 하는 일 | 게임 버전 | 상태 |
 | --- | --- | --- | --- |
 | [도트 챗 (Dot Chat)](#도트-챗) | 한글 입력, 플레이어 얼굴, 부드러운 움직임, 탭, 옮길 수 있는 채팅창 | 1.21.1 | [0.1.0 내려받기](https://github.com/Doteuu-Graphics/Dot_Plugins/releases/tag/dot-chat-v0.1.0) |
+| [도트 점검 (Dot Maintenance)](#도트-점검) | 점검 전에 화면 가운데에 미리 알리고, 점검하는 동안 정한 사람만 들어오게 하기 | 1.21.1 (Fabric) | 준비 중 |
+| [도트 메일 (Dot Mail)](#도트-메일) | 접속해 있지 않은 사람에게도 아이템을 넣은 메일 보내기 | 1.21.1 (Fabric) | 준비 중 |
 
 ---
 
@@ -65,9 +67,64 @@ caramelChat, Chat Heads, Chat Animation과 하는 일이 겹쳐요. 이미 들�
 
 ---
 
+## 도트 점검
+
+![점검을 세는 화면](dot-maintenance/images/countdown.png)
+
+- **점검이 다가오면 모두의 화면 가운데에 알려요.** 1시간 · 30분 · 10분 · 5분 · 3분 · 1분 · 30초 전, 그리고 10초부터는 숫자를 세요. 5분 전부터는 안전한 곳에 머물러 달라고 함께 알려요.
+- **정기 점검인지 긴급 점검인지**, 이유와 끝나는 시각도 보여 줘요.
+- **점검하는 동안에는 운영자와 정해 둔 사람만 들어올 수 있어요.** 다른 사람에게는 이유와 끝나는 시각이 보이고, 서버 목록에도 점검 중이라고 나와요.
+- **서버에만 넣으면 돼요.** 플레이어는 아무것도 깔지 않아도 돼요. [Fabric API](https://modrinth.com/mod/fabric-api)가 필요해요.
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `/점검` | 지금 점검 중인지, 다음 점검이 언제인지 (누구나) |
+| `/점검 시작 [이유]` | 긴급 점검을 바로 시작 |
+| `/점검 예약 <분> [이유]` | 몇 분 뒤에 긴급 점검을 시작 |
+| `/점검 끝내기` | 점검을 끝내거나 예약을 취소 |
+
+영어로는 `/maintenance` `start` · `in` · `end`예요. 시작과 끝내기는 권한 3단계 이상의 운영자만 쓸 수 있어요.
+
+매일 하는 정기 점검은 도트 서버 엔진이 서버 폴더의 `dot/maintenance.json`에 적어 줘요. 손으로 써도 돼요.
+```json
+{
+  "schemaVersion": 1,
+  "windows": [{ "id": "jan-2", "kind": "scheduled", "startsAt": "2027-01-02T05:00:00Z", "endsAt": "2027-01-02T05:30:00Z", "message": "정기 점검이에요." }],
+  "allow": { "ops": true, "names": ["Builder"] }
+}
+```
+시각은 세계 표준시(UTC)예요. 한국 시각에서 9시간을 빼면 돼요.
+
+---
+
+## 도트 메일
+
+![메일에 든 아이템](dot-mail/images/letter.png)
+
+- **접속해 있지 않아도 받아요.** 접속해 있으면 바로 알림이 뜨고, 아니면 다음에 들어왔을 때 알려 줘요. 모두에게 보낸 메일은 나중에 처음 들어온 사람도 받아요.
+- **아이템을 원하는 만큼 넣어요.** 설치된 모드의 아이템도 돼요. 한 통에 27가지, 한 가지에 6400개까지예요.
+- **아이템이 사라지거나 두 번 나오지 않아요.** 가방이 꽉 차면 들어가는 만큼만 주고 나머지는 메일에 남겨 둬요. 받은 기록은 가방과 같은 파일에 함께 저장돼서, 서버가 갑자기 꺼지거나 백업으로 되돌려도 어긋나지 않아요.
+- **서버에만 넣으면 돼요.** 메일함은 상자 화면으로 열려요. [Fabric API](https://modrinth.com/mod/fabric-api)가 필요해요.
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `/메일` | 메일함 열기 |
+| `/메일 받기` | 모든 메일의 아이템 받기 |
+| `/메일 보내기 모두 "제목" "내용" [아이템] [개수]` | 모두에게 보내기 (권한 3단계 이상 운영자) |
+| `/메일 보내기 <이름> "제목" "내용" [아이템] [개수]` | 한 사람에게 보내기 (권한 3단계 이상 운영자) |
+
+영어로는 `/mail` `take` · `send` · `all`이에요. 아이템을 여러 가지 넣거나 기간을 정하는 일은 도트 서버 엔진에서 해요.
+
+- 서버를 켜면 보낼 수 있는 모든 아이템의 이름을 `dot/items.json`에 적어요. 마인크래프트 아이템의 한글 이름은 처음 한 번 Mojang 서버에서 받아 와요. 인터넷이 안 되면 영어로 적혀요.
+- 다른 모드는 [`MailApi`](dot-mail/fabric/src/main/java/com/doteuu/mail/api/MailApi.java)로 메일함을 읽고 아이템을 받게 할 수 있어요.
+
+두 모드가 쓰는 파일의 형식은 [Doteuu_Core](https://github.com/Doteuu-Graphics/Doteuu_Core)의 `docs/specs`에서 정해요.
+
+---
+
 ## 직접 만들기 (개발자)
 
-JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아요). 명령 하나로 네 파일을 만들고 시험해요. 결과는 `build/release`에 모여요.
+JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아요). 명령 하나로 모든 파일을 만들고 시험해요. 결과는 `build/release`에 모여요.
 
 ```
 ./gradlew build
@@ -80,9 +137,11 @@ JDK 21 이상이 필요해요(다른 버전이 더 필요하면 Gradle이 받아
 | `./gradlew :dot-chat:fabric:runReleaseTest` | 배포할 jar로 하는 같은 시험. `-Pothers`를 붙이면 겹치는 세 모드도 함께 넣어요 |
 | `./gradlew :dot-chat:fabric:runChatTest -Prole=keyboard` | 윈도우 한글 입력기로 실제 키를 누르는 시험. 도는 동안 키보드와 마우스를 만지지 마세요 |
 | `:dot-chat:velocity:runVelocity`, `-Prole=host`, `-Prole=guest` | 셋을 함께 켜면 Velocity를 거쳐 두 사람이 접속하는 시험. 이 컴퓨터 안에서만 연결돼요 |
+| `./gradlew :dot-maintenance:fabric:runServerTest -Prole=host`, `-Prole=guest` | 둘을 함께 켜면 두 사람으로 점검을 처음부터 끝까지 겪어 보는 시험. 이 컴퓨터 안에서만 연결돼요 |
+| `./gradlew :dot-mail:fabric:runMailTest -Prole=host`, `-Prole=guest` | 같은 방법으로 메일을 보내고 받는 시험. 두 시험 모두 이름을 `runReleaseTest`로 바꾸면 배포할 jar로 해요 |
 
-새 버전을 배포할 때는 `./gradlew build` 뒤에 `python -I tools/make_index.py dot-chat`으로 `index.json`에 버전을 넣고,
-`build/release`의 **바로 그 파일들**을 `dot-chat-v<버전>` 태그의 릴리스에 올려요.
+새 버전을 배포할 때는 `./gradlew build` 뒤에 `python -I tools/make_index.py <모드>`로 `index.json`에 버전을 넣고,
+`build/release`에서 그 모드의 **바로 그 파일들**을 `<모드>-v<버전>` 태그의 릴리스에 올려요.
 
 ## 라이선스
 [LGPL-3.0-only](LICENSE)예요. 모드팩과 서버에 자유롭게 넣을 수 있고, 고쳐서 나눠 줄 때는 고친 소스도 같은 조건으로 공개해야 해요.

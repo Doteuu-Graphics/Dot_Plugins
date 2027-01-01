@@ -314,8 +314,11 @@ public final class MailTest implements ClientModInitializer {
         game.signal("guest-took");
 
         game.await("leave", 60);
-        game.run(() -> MC.level.disconnect());
-        game.run(() -> MC.disconnect(new TitleScreen()));
+        game.run(() -> { // in one go, the way the pause screen does it
+            MC.level.disconnect();
+            MC.disconnect();
+            MC.setScreen(new TitleScreen());
+        });
         game.await("rolled-back", 30);
         game.check("back again", true, game.join(PORT));
 

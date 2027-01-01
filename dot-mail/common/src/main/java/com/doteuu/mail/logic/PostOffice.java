@@ -195,6 +195,7 @@ public final class PostOffice {
                 }
             } catch (Order.Refused e) {
                 log.warn("{} was not sent: {}", file.getFileName(), e.getMessage());
+                failures.removeIf(f -> f.id.equals(name));
                 failures.add(0, new Failure(name, e.getMessage(), now));
                 while (failures.size() > FAILURES) {
                     failures.remove(failures.size() - 1);

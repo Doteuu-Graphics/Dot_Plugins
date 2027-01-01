@@ -18,6 +18,7 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 tasks.withType(JavaCompile).configureEach { options.release = 21 }
 processResources {
@@ -32,7 +33,7 @@ loom {
             source sourceSets.dev
             def role = project.findProperty('role') ?: 'host'
             programArgs '--username', role == 'guest' ? 'Guest' : 'Tester', '--width', '1280', '--height', '720'
-            vmArg "-Dtest.role=${role}"
+            vmArgs '-Xmx2G', "-Dtest.role=${role}"
             runDir "run/${role}"
         }
     }
@@ -40,5 +41,25 @@ loom {
         dot_maintenance { sourceSet sourceSets.main }
         dot_maintenance_dev { sourceSet sourceSets.dev }
     }
+}
+// the same with the jar people get, outside the development game: runReleaseTest
+tasks.register('devJar', Jar) {
+    from sourceSets.dev.output
+    archiveClassifier = 'dev-test'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+tasks.register('remapDevJar', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn 'devJar'
+    inputFile = tasks.named('devJar').flatMap { it.archiveFile }
+    classpath.from sourceSets.dev.compileClasspath
+    archiveClassifier = 'dev-test-remapped'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+tasks.register('runReleaseTest', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    def role = project.findProperty('role') ?: 'host'
+    mods.from tasks.named('remapDevJar')
+    runDir = file("run/${role}")
+    jvmArgs.addAll '-Xmx2G', "-Dtest.role=${role}"
+    programArgs.addAll '--username', role == 'guest' ? 'Guest' : 'Tester', '--width', '1280', '--height', '720'
 }
 rootProject.tasks.named('release') { from tasks.named('remapJar') }
