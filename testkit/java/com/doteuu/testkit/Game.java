@@ -63,6 +63,7 @@ public final class Game {
                 } catch (Throwable e) {
                     LOG.error("test stopped", e);
                     game.say("STOPPED " + e);
+                    game.signal("stopped");
                     game.shot("stopped");
                 }
                 long bad = game.lines.stream().filter(l -> !l.startsWith("ok ")).count();
@@ -138,7 +139,10 @@ public final class Game {
     }
 
     public void await(String name, int seconds) throws InterruptedException {
-        until("the signal " + name, seconds, () -> Files.exists(Path.of("..", "signal-" + name)));
+        until("the signal " + name, seconds, () -> Files.exists(Path.of("..", "signal-" + name)) || Files.exists(Path.of("..", "signal-stopped")));
+        if (!Files.exists(Path.of("..", "signal-" + name))) {
+            throw new IllegalStateException("the other game stopped");
+        }
     }
 
     // ---- worlds and servers, on this computer only ----

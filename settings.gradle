@@ -13,3 +13,4 @@ rootProject.name = 'dot-plugins'
 
 include 'dot-chat:common', 'dot-chat:fabric', 'dot-chat:neoforge', 'dot-chat:paper', 'dot-chat:velocity'
 include 'dot-maintenance:common', 'dot-maintenance:fabric'
+include 'dot-mail:common', 'dot-mail:fabric'

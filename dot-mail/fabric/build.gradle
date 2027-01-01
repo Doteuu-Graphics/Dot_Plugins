@@ -1,0 +1,44 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' }
+version = "${dot_mail_version}+${minecraft_version}"
+base { archivesName = 'dot-mail-fabric' }
+
+sourceSets {
+    main { java { srcDirs += '../common/src/main/java' } }
+    // two games on this computer: gradlew :dot-mail:fabric:runMailTest -Prole=host, and -Prole=guest next to it
+    dev {
+        java { srcDirs += '../../testkit/java' }
+        resources { srcDirs += '../../testkit/resources' }
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+processResources {
+    def v = project.version
+    inputs.property 'version', v
+    filesMatching('fabric.mod.json') { expand version: v }
+}
+loom {
+    runs {
+        mailTest {
+            client()
+            source sourceSets.dev
+            def role = project.findProperty('role') ?: 'host'
+            programArgs '--username', role == 'guest' ? 'Guest' : 'Tester', '--width', '1280', '--height', '720'
+            vmArg "-Dtest.role=${role}"
+            runDir "run/${role}"
+        }
+    }
+    mods {
+        dot_mail { sourceSet sourceSets.main }
+        dot_mail_dev { sourceSet sourceSets.dev }
+    }
+}
+rootProject.tasks.named('release') { from tasks.named('remapJar') }

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "dot_mail_dev",
+  "version": "1",
+  "name": "Dot Mail test run",
+  "description": "Sends and takes mail with two real games. Never shipped.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.doteuu.mail.dev.MailTest"] },
+  "mixins": ["testkit.mixins.json"]
+}

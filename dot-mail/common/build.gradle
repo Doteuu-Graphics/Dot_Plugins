@@ -1,0 +1,12 @@
+// Plain Java: letters, who gets them, and the files. The others compile these sources into their own jar.
+plugins { id 'java' }
+version = dot_mail_version
+repositories { mavenCentral() }
+dependencies {
+    // every server this runs on brings both
+    compileOnly "com.google.code.gson:gson:${gson_version}"
+    compileOnly "org.slf4j:slf4j-api:${slf4j_version}"
+    testImplementation "com.google.code.gson:gson:${gson_version}"
+    testImplementation "org.slf4j:slf4j-api:${slf4j_version}"
+}
+tasks.withType(JavaCompile).configureEach { options.release = 17 }

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dot_mail",
+  "version": "${version}",
+  "name": "Dot Mail",
+  "description": "Letters with items for everybody or for some, whether they are online or not. Players need nothing.",
+  "authors": ["Doteuu"],
+  "contact": {
+    "homepage": "https://doteuu.com",
+    "sources": "https://github.com/Doteuu-Graphics/Dot_Plugins",
+    "issues": "https://github.com/Doteuu-Graphics/Dot_Plugins/issues"
+  },
+  "license": "LGPL-3.0-only",
+  "environment": "*",
+  "entrypoints": { "main": ["com.doteuu.mail.fabric.DotMail"] },
+  "mixins": ["dot_mail.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

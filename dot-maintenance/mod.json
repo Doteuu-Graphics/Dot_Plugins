@@ -1,0 +1,11 @@
+{
+  "id": "dot-maintenance",
+  "name": "Dot Maintenance",
+  "nameKo": "도트 점검",
+  "summary": "점검 전에 화면 가운데에 미리 알리고, 점검하는 동안 운영자와 정한 사람만 들어오게 하는 서버 모드",
+  "license": "LGPL-3.0-only",
+  "gameVersions": ["1.21.1"],
+  "files": {
+    "fabric": { "side": "server", "requires": ["P7dR8mSH"] }
+  }
+}

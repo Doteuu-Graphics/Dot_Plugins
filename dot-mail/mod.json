@@ -1,0 +1,11 @@
+{
+  "id": "dot-mail",
+  "name": "Dot Mail",
+  "nameKo": "도트 메일",
+  "summary": "접속해 있지 않은 사람에게도 아이템을 넣은 메일을 보내고, 나중에 메일함에서 받게 하는 서버 모드",
+  "license": "LGPL-3.0-only",
+  "gameVersions": ["1.21.1"],
+  "files": {
+    "fabric": { "side": "server", "requires": ["P7dR8mSH"] }
+  }
+}
