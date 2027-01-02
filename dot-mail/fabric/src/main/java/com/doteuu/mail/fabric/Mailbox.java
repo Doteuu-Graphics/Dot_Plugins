@@ -101,7 +101,7 @@ final class Mailbox implements MailApi {
     @Override
     public Claim claim(ServerPlayer player, String id) {
         Mail mail = find(player, id);
-        return mail == null ? new Claim(0, 0, "지금은 열 수 없는 메일이에요. 기간이 지났거나 취소됐어요.") : take(player, List.of(mail));
+        return mail == null ? new Claim(0, 0, "지금은 열 수 없는 메일입니다. 기간이 지났거나 취소됐습니다.") : take(player, List.of(mail));
     }
 
     @Override
@@ -119,7 +119,7 @@ final class Mailbox implements MailApi {
     private Claim take(ServerPlayer player, List<Mail> mails) {
         // what goes into the inventory of somebody who has just died is lost
         if (!player.isAlive()) {
-            return new Claim(0, 0, "쓰러져 있을 때는 받을 수 없어요.");
+            return new Claim(0, 0, "쓰러져 있을 때는 받을 수 없습니다.");
         }
         int given = 0;
         int left = 0;
@@ -154,8 +154,8 @@ final class Mailbox implements MailApi {
             // both halves reach the disk together now, not with the next autosave
             ((PlayerListAccess) player.server.getPlayerList()).dotmail$save(player);
         }
-        String problem = left > 0 ? missing ? "이 서버에서 없어진 아이템은 받을 수 없어요." : "가방이 꽉 찼어요. 남은 아이템은 메일에 그대로 있어요."
-            : given == 0 ? "받을 아이템이 없어요." : null;
+        String problem = left > 0 ? missing ? "이 서버에서 없어진 아이템은 받을 수 없습니다." : "가방이 꽉 찼습니다. 남은 아이템은 메일에 그대로 있습니다."
+            : given == 0 ? "받을 아이템이 없습니다." : null;
         return new Claim(given, left, problem);
     }
 

@@ -162,14 +162,14 @@ final class MailMenu extends AbstractContainerMenu {
             MailApi.Letter l = shown.get(page * PAGE + i);
             List<Component> lore = new ArrayList<>(about(l));
             if (l.waiting()) {
-                lore.add(line("받을 아이템이 있어요", ChatFormatting.GREEN));
+                lore.add(line("받을 아이템이 있습니다", ChatFormatting.GREEN));
             }
             ItemStack picture = picture(l.waiting() ? Items.CHEST : Items.PAPER, line(l.title(), l.read() ? ChatFormatting.GRAY : ChatFormatting.WHITE), lore);
             picture.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, !l.read());
             pictures.setItem(i, picture);
         }
         if (shown.isEmpty()) {
-            pictures.setItem(22, picture(Items.PAPER, line("받은 메일이 없어요", ChatFormatting.GRAY), List.of()));
+            pictures.setItem(22, picture(Items.PAPER, line("받은 메일이 없습니다", ChatFormatting.GRAY), List.of()));
         }
         if (page > 0) {
             pictures.setItem(45, picture(Items.ARROW, line("더 새로운 메일", ChatFormatting.WHITE), List.of()));
@@ -178,7 +178,7 @@ final class MailMenu extends AbstractContainerMenu {
             pictures.setItem(53, picture(Items.ARROW, line("더 오래된 메일", ChatFormatting.WHITE), List.of()));
         }
         if (shown.stream().anyMatch(MailApi.Letter::waiting)) {
-            pictures.setItem(49, picture(Items.HOPPER, line("모두 받기", ChatFormatting.GREEN), List.of(line("모든 메일의 아이템을 가방에 넣어요", ChatFormatting.GRAY))));
+            pictures.setItem(49, picture(Items.HOPPER, line("모두 받기", ChatFormatting.GREEN), List.of(line("모든 메일의 아이템을 가방에 넣습니다", ChatFormatting.GRAY))));
         }
     }
 
@@ -189,13 +189,13 @@ final class MailMenu extends AbstractContainerMenu {
             lore.add(Component.empty());
             body.stream().limit(LORE_LINES).forEach(s -> lore.add(line(s, ChatFormatting.WHITE)));
             lore.add(Component.empty());
-            lore.add(line(body.size() > LORE_LINES ? "누르면 나머지까지 채팅으로 보여요" : "누르면 채팅으로 보여요", ChatFormatting.DARK_GRAY));
+            lore.add(line(body.size() > LORE_LINES ? "누르면 나머지까지 채팅으로 보입니다" : "누르면 채팅으로 보입니다", ChatFormatting.DARK_GRAY));
         }
         pictures.setItem(4, picture(Items.WRITABLE_BOOK, line(l.title(), ChatFormatting.YELLOW), lore));
         for (int i = 0; i < l.items().size() && i < 27; i++) {
             MailApi.Attached a = l.items().get(i);
             Item item = Mailbox.item(a.id());
-            List<Component> about = List.of(a.left() == 0 ? line(a.count() + "개를 모두 받았어요", ChatFormatting.GRAY)
+            List<Component> about = List.of(a.left() == 0 ? line(a.count() + "개를 모두 받았습니다", ChatFormatting.GRAY)
                 : line(a.left() == a.count() ? a.count() + "개" : a.count() + "개 가운데 " + a.left() + "개 남음", ChatFormatting.GREEN));
             ItemStack picture = item == Items.AIR ? picture(Items.BARRIER, line(a.id(), ChatFormatting.RED), about)
                 : picture(a.left() == 0 ? Items.LIGHT_GRAY_STAINED_GLASS_PANE : item, plain(new ItemStack(item).getHoverName()), about);
@@ -208,7 +208,7 @@ final class MailMenu extends AbstractContainerMenu {
         }
         pictures.setItem(45, picture(Items.ARROW, line("목록으로", ChatFormatting.WHITE), List.of()));
         if (l.waiting()) {
-            pictures.setItem(49, picture(Items.HOPPER, line("받기", ChatFormatting.GREEN), List.of(line("아이템을 가방에 넣어요", ChatFormatting.GRAY))));
+            pictures.setItem(49, picture(Items.HOPPER, line("받기", ChatFormatting.GREEN), List.of(line("아이템을 가방에 넣습니다", ChatFormatting.GRAY))));
         }
     }
 
@@ -222,7 +222,7 @@ final class MailMenu extends AbstractContainerMenu {
     }
 
     static String until(Instant end) {
-        return DAY.format(end) + "까지 받을 수 있어요";
+        return DAY.format(end) + "까지 받을 수 있습니다";
     }
 
     private static ItemStack picture(Item item, Component name, List<Component> lore) {

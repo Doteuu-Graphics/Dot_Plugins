@@ -22,7 +22,7 @@ import net.minecraft.world.level.GameType;
 /** The host opens a world for this computer only and writes the plan the way the server engine does; the guest lives through it. */
 public final class ServerTest implements ClientModInitializer {
     private static final int PORT = 25597;
-    private static final String SAFE = "안전한 곳에 머물러 주세요";
+    private static final String SAFE = "안전한 곳에 머물러 주십시오";
 
     @Override
     public void onInitializeClient() {
@@ -38,7 +38,7 @@ public final class ServerTest implements ClientModInitializer {
     }
 
     private static String window(Instant start, Instant end) {
-        return "{\"id\":\"test-1\",\"kind\":\"emergency\",\"startsAt\":\"" + start + "\",\"endsAt\":\"" + end + "\",\"message\":\"월드를 고치고 있어요.\"}";
+        return "{\"id\":\"test-1\",\"kind\":\"emergency\",\"startsAt\":\"" + start + "\",\"endsAt\":\"" + end + "\",\"message\":\"월드를 고치고 있습니다.\"}";
     }
 
     /** Whether the state file names this window as active or next; null for none. */
@@ -89,7 +89,7 @@ public final class ServerTest implements ClientModInitializer {
         game.check("the answer is a normal one again", false, Game.ping(PORT).contains("dotMaintenance"));
 
         // without the server engine
-        command(game, "점검 예약 1 정전이 있어요");
+        command(game, "점검 예약 1 정전이 있습니다");
         game.pause(1500);
         game.signal("ordered");
         game.pause(2500);
@@ -143,17 +143,17 @@ public final class ServerTest implements ClientModInitializer {
         game.until("the last screen", 10, () -> !game.farewell().startsWith("no such"));
         String why = game.farewell();
         game.check("why: " + why.replace("\n", " | "), true,
-            why.startsWith("지금은 긴급 점검 중이에요\n\n월드를 고치고 있어요.\n\n") && why.endsWith("에 끝날 예정이에요. (약 10분 뒤)"));
+            why.startsWith("지금은 긴급 점검 중입니다\n\n월드를 고치고 있습니다.\n\n") && why.endsWith("에 끝날 예정입니다. (약 10분 뒤)"));
         game.pause(300);
         game.shot("sent-out");
 
         game.await("began", 10);
         game.check("the door is closed", false, game.join(PORT));
-        game.check("and says why", true, game.farewell().startsWith("지금은 긴급 점검 중이에요\n\n월드를 고치고 있어요."));
+        game.check("and says why", true, game.farewell().startsWith("지금은 긴급 점검 중입니다\n\n월드를 고치고 있습니다."));
 
         JsonObject answer = JsonParser.parseString(Game.ping(PORT)).getAsJsonObject();
         JsonObject m = answer.getAsJsonObject("dotMaintenance");
-        game.check("the server list says it", "active emergency 월드를 고치고 있어요.",
+        game.check("the server list says it", "active emergency 월드를 고치고 있습니다.",
             m.get("state").getAsString() + " " + m.get("kind").getAsString() + " " + m.get("message").getAsString());
         game.check("with the server's clock", true, Math.abs(Instant.parse(m.get("now").getAsString()).toEpochMilli() - System.currentTimeMillis()) < 2000);
         game.check("and the rest is still there", true, answer.has("version") && answer.has("players"));
@@ -178,9 +178,9 @@ public final class ServerTest implements ClientModInitializer {
         game.pause(300);
         game.shot("ordered");
         game.await("taken-back", 20);
-        game.check("and takes it back", "긴급 점검 취소 / 그대로 계속해도 돼요", game.title());
+        game.check("and takes it back", "긴급 점검 취소 / 그대로 계속해도 됩니다", game.title());
         game.until("to be sent out", 20, () -> game.farewell().startsWith("지금은"));
-        game.check("without an end", "지금은 긴급 점검 중이에요\n\n끝나는 시각은 아직 정해지지 않았어요.", game.farewell());
+        game.check("without an end", "지금은 긴급 점검 중입니다\n\n끝나는 시각은 아직 정해지지 않았습니다.", game.farewell());
         game.await("done", 20);
         game.check("and everybody may come back", true, game.join(PORT));
         game.pause(500);

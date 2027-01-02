@@ -69,7 +69,7 @@ final class Commands {
     private static int open(CommandContext<CommandSourceStack> c, String letter) throws CommandSyntaxException {
         ServerPlayer player = player(c);
         if (DotMail.API.office == null) {
-            c.getSource().sendFailure(Component.literal("지금은 메일을 쓸 수 없어요. 서버 기록을 확인해 주세요."));
+            c.getSource().sendFailure(Component.literal("지금은 메일을 쓸 수 없습니다. 서버 기록을 확인해 주십시오."));
             return 0;
         }
         MailMenu.open(player, letter);
@@ -86,11 +86,11 @@ final class Commands {
             }
             DotMail.API.office.send(mail, now);
         } catch (Order.Refused | IOException e) {
-            c.getSource().sendFailure(Component.literal("보내지 못했어요: " + e.getMessage()));
+            c.getSource().sendFailure(Component.literal("보내지 못했습니다: " + e.getMessage()));
             return 0;
         }
         DotMail.deliver(c.getSource().getServer(), mail);
-        c.getSource().sendSuccess(() -> Component.literal((name == null ? "모두" : name) + "에게 메일을 보냈어요."), true);
+        c.getSource().sendSuccess(() -> Component.literal((name == null ? "모두" : name) + "에게 메일을 보냈습니다."), true);
         return 1;
     }
 }

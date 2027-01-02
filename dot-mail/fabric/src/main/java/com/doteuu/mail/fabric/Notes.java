@@ -26,7 +26,7 @@ final class Notes {
     }
 
     static void arrived(ServerPlayer player, MailApi.Letter l) {
-        player.sendSystemMessage(mail("새 메일이 왔어요: " + l.title() + (l.waiting() ? " (아이템이 들어 있어요)" : "")).append(button("열기", "/메일 열기 " + l.id())));
+        player.sendSystemMessage(mail("새 메일이 왔습니다: " + l.title() + (l.waiting() ? " (아이템이 들어 있습니다)" : "")).append(button("열기", "/메일 열기 " + l.id())));
         player.playNotifySound(SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.MASTER, 0.6f, 1);
     }
 
@@ -36,13 +36,13 @@ final class Notes {
         long unread = letters.stream().filter(l -> !l.read()).count();
         long items = letters.stream().filter(MailApi.Letter::waiting).count();
         if (unread + items > 0) {
-            player.sendSystemMessage(mail(unread > 0 ? "안 읽은 메일이 " + unread + "통 있어요." : "받지 않은 아이템이 메일 " + items + "통에 남아 있어요.")
+            player.sendSystemMessage(mail(unread > 0 ? "안 읽은 메일이 " + unread + "통 있습니다." : "받지 않은 아이템이 메일 " + items + "통에 남아 있습니다.")
                 .append(button("메일함", "/메일")));
         }
     }
 
     static void taken(ServerPlayer player, MailApi.Claim claim) {
-        String text = claim.given() > 0 ? "아이템 " + claim.given() + "개를 받았어요." + (claim.problem() == null ? "" : " " + claim.problem()) : claim.problem();
+        String text = claim.given() > 0 ? "아이템 " + claim.given() + "개를 받았습니다." + (claim.problem() == null ? "" : " " + claim.problem()) : claim.problem();
         player.sendSystemMessage(mail(text));
         if (claim.given() > 0) {
             player.playNotifySound(SoundEvents.ITEM_PICKUP, SoundSource.MASTER, 0.5f, 1);

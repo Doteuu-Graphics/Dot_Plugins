@@ -31,7 +31,7 @@ class MaintenanceTest {
     private static final String EXAMPLE = """
         { "schemaVersion": 1, "future": {"x": 1},
           "windows": [ { "id": "daily-20270102", "kind": "scheduled", "startsAt": "2027-01-02T05:00:00Z",
-                         "endsAt": "2027-01-02T05:30:00Z", "message": "매일 하는 정기 점검이에요." } ],
+                         "endsAt": "2027-01-02T05:30:00Z", "message": "매일 하는 정기 점검입니다." } ],
           "allow": { "ops": true, "names": ["Builder"] },
           "warnSeconds": [60, 3600, 10], "safePlaceSeconds": 120 }""";
     private static final Instant T = Instant.parse("2027-01-02T05:00:00Z");
@@ -60,7 +60,7 @@ class MaintenanceTest {
     @Test
     void readsTheExample() throws Exception {
         Plan plan = Plan.parse(EXAMPLE);
-        assertEquals(List.of(new Window("daily-20270102", Kind.SCHEDULED, T, T.plusSeconds(1800), "매일 하는 정기 점검이에요.")), plan.windows());
+        assertEquals(List.of(new Window("daily-20270102", Kind.SCHEDULED, T, T.plusSeconds(1800), "매일 하는 정기 점검입니다.")), plan.windows());
         assertEquals(List.of(3600, 60, 10), plan.warnings());
         assertEquals(120, plan.safePlace());
     }
@@ -139,13 +139,13 @@ class MaintenanceTest {
         maintenance.describe(answer, T.plusSeconds(60).plusMillis(123), texts);
         assertEquals(JsonParser.parseString("""
             {"schemaVersion":1,"state":"active","kind":"scheduled","now":"2027-01-02T05:01:00Z","startsAt":"2027-01-02T05:00:00Z",
-             "endsAt":"2027-01-02T05:30:00Z","message":"매일 하는 정기 점검이에요."}"""), answer.get("dotMaintenance"));
-        assertEquals("정기 점검 중이에요 · 14:30까지\n매일 하는 정기 점검이에요.", answer.getAsJsonObject("description").get("text").getAsString());
+             "endsAt":"2027-01-02T05:30:00Z","message":"매일 하는 정기 점검입니다."}"""), answer.get("dotMaintenance"));
+        assertEquals("정기 점검 중입니다 · 14:30까지\n매일 하는 정기 점검입니다.", answer.getAsJsonObject("description").get("text").getAsString());
     }
 
     @Test
     void commandsWorkWithoutAFileAndSurviveARestart() throws Exception {
-        Window ordered = maintenance.order(T, T, "월드를 고쳐요");
+        Window ordered = maintenance.order(T, T, "월드를 고칩니다");
         assertTrue(maintenance.tick(T).get(0) instanceof Event.Began);
         start();
         maintenance.tick(T.plusSeconds(5));
@@ -185,21 +185,21 @@ class MaintenanceTest {
 
     @Test
     void words() {
-        Window w = new Window("a", Kind.EMERGENCY, T, T.plusSeconds(1800), "월드를 고치고 있어요.");
+        Window w = new Window("a", Kind.EMERGENCY, T, T.plusSeconds(1800), "월드를 고치고 있습니다.");
         Event.Warning five = new Event.Warning(w, 300);
         assertEquals("긴급 점검 5분 전", texts.title(five));
-        assertEquals("안전한 곳에 머물러 주세요", texts.subtitle(five, 300));
-        assertEquals("5분 뒤(14:00)에 긴급 점검을 시작해요. 14:30에 끝날 예정이에요. 안전한 곳에 머물러 주세요.\n월드를 고치고 있어요.",
+        assertEquals("안전한 곳에 머물러 주십시오", texts.subtitle(five, 300));
+        assertEquals("5분 뒤(14:00)에 긴급 점검을 시작합니다. 14:30에 끝날 예정입니다. 안전한 곳에 머물러 주십시오.\n월드를 고치고 있습니다.",
             texts.chat(five, T.minusSeconds(300), 300));
         Event.Warning hour = new Event.Warning(w, 3600);
         assertEquals("긴급 점검 1시간 전", texts.title(hour));
-        assertEquals("월드를 고치고 있어요.", texts.subtitle(hour, 300));
+        assertEquals("월드를 고치고 있습니다.", texts.subtitle(hour, 300));
         assertEquals("긴급 점검 13분 전", texts.title(new Event.Warning(w, 754)));
         assertEquals("긴급 점검 1분 30초 전", texts.title(new Event.Warning(w, 90)));
         assertEquals("7", texts.title(new Event.Warning(w, 7)));
-        assertEquals("긴급 점검 · 안전한 곳에 머물러 주세요", texts.subtitle(new Event.Warning(w, 7), 300));
-        assertEquals("14:30에 끝날 예정이에요. (약 30분 뒤)", texts.end(w, T));
-        assertEquals("1월 2일 14:30에 끝날 예정이에요. (약 24시간 뒤)", texts.end(w, T.minusSeconds(84600)));
-        assertEquals("긴급 점검 중이에요", texts.motd(new Window("a", Kind.EMERGENCY, T, null, ""), T));
+        assertEquals("긴급 점검 · 안전한 곳에 머물러 주십시오", texts.subtitle(new Event.Warning(w, 7), 300));
+        assertEquals("14:30에 끝날 예정입니다. (약 30분 뒤)", texts.end(w, T));
+        assertEquals("1월 2일 14:30에 끝날 예정입니다. (약 24시간 뒤)", texts.end(w, T.minusSeconds(84600)));
+        assertEquals("긴급 점검 중입니다", texts.motd(new Window("a", Kind.EMERGENCY, T, null, ""), T));
     }
 }

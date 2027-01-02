@@ -115,13 +115,13 @@ public final class DotMaintenance implements ModInitializer {
             LOG.info("maintenance {} began", w.id());
             // only those who may stay are still there to read it
             server.getPlayerList().getPlayers().stream().filter(p -> mayStay(m, server, p.getGameProfile())).forEach(p -> p.sendSystemMessage(
-                line(w, "지금부터 점검이에요. 들어올 수 있는 사람만 남았어요. " + TEXTS.end(w, now))));
+                line(w, "지금부터 점검입니다. 들어올 수 있는 사람만 남았습니다. " + TEXTS.end(w, now))));
         } else if (event instanceof Event.Ended) {
             LOG.info("maintenance {} ended", w.id());
-            chat(server, w, name + "이 끝났어요. 이제 모두 들어올 수 있어요.");
+            chat(server, w, name + "이 끝났습니다. 이제 모두 들어올 수 있습니다.");
         } else {
-            title(server, paint(w, name + " 취소"), "그대로 계속해도 돼요", false);
-            chat(server, w, "예정했던 " + name + "을 하지 않기로 했어요.");
+            title(server, paint(w, name + " 취소"), "그대로 계속해도 됩니다", false);
+            chat(server, w, "예정했던 " + name + "을 하지 않기로 했습니다.");
         }
     }
 
@@ -134,7 +134,7 @@ public final class DotMaintenance implements ModInitializer {
         Window active = m.active();
         Window next = m.next();
         if (active != null) {
-            player.sendSystemMessage(line(active, "지금은 점검 중이에요. " + TEXTS.end(active, now)));
+            player.sendSystemMessage(line(active, "지금은 점검 중입니다. " + TEXTS.end(active, now)));
         } else if (next != null && Duration.between(now, next.start()).compareTo(TELL_NEWCOMERS) <= 0) {
             int left = (int) Duration.between(now, next.start()).toSeconds() + 1;
             player.sendSystemMessage(line(next, TEXTS.chat(new Event.Warning(next, left), now, m.safePlace())));

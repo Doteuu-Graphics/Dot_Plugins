@@ -187,14 +187,14 @@ final class ChatTest {
     private void messages() throws Exception {
         system("[VIP] Alex: 오늘 저녁에 같이 할 사람?");
         is("같이 할 사람", Kind.PUBLIC, true);
-        system("§b민지§f님이 서버에 접속했어요");
-        is("접속했어요", Kind.NOTICE, false);
+        system("§b민지§f님이 서버에 접속했습니다");
+        is("접속했습니다", Kind.NOTICE, false);
         system("[Minji -> me] 비밀 이야기야");
         is("비밀 이야기야", Kind.WHISPER, true);
         MC.getSingleplayerServer().submit(() -> {
             ChatType.Bound type = ChatType.bind(ChatType.CHAT, host().server.registryAccess(), Component.literal("Steve"));
             host().connection.sendDisguisedChatMessage(Component.literal(
-                "이 메시지는 아주 길어서 채팅창 너비를 넘고 다음 줄로 이어지는데, 이어지는 줄도 얼굴 옆에 가지런히 놓여야 해요."), type);
+                "이 메시지는 아주 길어서 채팅창 너비를 넘고 다음 줄로 이어지는데, 이어지는 줄도 얼굴 옆에 가지런히 놓여야 합니다."), type);
         }).join();
         game.pause(250);
         is("가지런히", Kind.PUBLIC, true);

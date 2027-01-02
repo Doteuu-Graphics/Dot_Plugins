@@ -75,8 +75,8 @@ public final class TranslateTest implements ClientModInitializer {
             Component.literal("The path to ").append(Component.literal("Test").withStyle(s -> s.withColor(0x00aaaa))).append(" is open."),
             Component.literal("Not translated."));
         var access = new BookViewScreen.BookAccess(pages);
-        game.check("a page", "§l001:§r 시험\n첫 쪽이에요.", game.client(() -> access.getPage(0).getString()));
-        game.check("a page of several colours", "시험 지방으로 가는 길이 열렸어요.", game.client(() -> access.getPage(1).getString()));
+        game.check("a page", "§l001:§r 시험\n첫 쪽입니다.", game.client(() -> access.getPage(0).getString()));
+        game.check("a page of several colours", "시험 지방으로 가는 길이 열렸습니다.", game.client(() -> access.getPage(1).getString()));
         game.check("another page stays", "Not translated.", game.client(() -> access.getPage(2).getString()));
         game.open(new BookViewScreen(access));
         game.run(() -> ((BookViewScreen) MC.screen).setPage(1));

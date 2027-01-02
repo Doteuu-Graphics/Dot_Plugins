@@ -51,7 +51,7 @@ public final class MailTest implements ClientModInitializer {
 
     private static void send(String id, String title, String to, String items) throws Exception {
         put(id, "{\"schemaVersion\":1,\"id\":\"" + id + "\",\"action\":\"send\",\"from\":\"운영팀\",\"title\":\"" + title + "\","
-            + "\"body\":\"모두 새해 복 많이 받으세요!\\n올해도 함께 즐겁게 놀아요. 작은 선물을 넣었으니 가방을 비우고 받아 주세요. 궁금한 것은 언제든 물어보세요.\",\"to\":" + to
+            + "\"body\":\"모두 새해 복 많이 받으세요!\\n올해도 함께 즐겁게 놉니다. 작은 선물을 넣었으니 가방을 비우고 받아 주십시오. 궁금한 것은 언제든 물어보십시오.\",\"to\":" + to
             + ",\"items\":[" + items + "],\"sentAt\":\"" + Instant.now() + "\",\"expiresAt\":\"" + Instant.now().plusSeconds(86400) + "\"}");
     }
 
@@ -110,7 +110,7 @@ public final class MailTest implements ClientModInitializer {
         send("wrong", "잘못된 편지", ALL, item("nothing:here", 1));
         game.until("the outbox to be emptied", 5, MailTest::sent);
         game.pause(500);
-        game.check("the owner is told", true, CHAT.stream().anyMatch(s -> s.startsWith("[메일] 새 메일이 왔어요: 새해 선물 (아이템이 들어 있어요)")));
+        game.check("the owner is told", true, CHAT.stream().anyMatch(s -> s.startsWith("[메일] 새 메일이 왔습니다: 새해 선물 (아이템이 들어 있습니다)")));
         game.check("only who got it", List.of("Tester gift"), arrived);
         game.until("the state", 8, () -> state("gift").has("read"));
         JsonObject failed = json("dot/mail/state.json").getAsJsonArray("failed").get(0).getAsJsonObject();
@@ -122,7 +122,7 @@ public final class MailTest implements ClientModInitializer {
         game.until("the guest", 100, () -> game.player("Guest") != null);
         game.await("guest-took", 60);
         game.check("the guest has the gift once", "16 20", has(game, Items.DIAMOND) + " " + has(game, Items.ENDER_PEARL));
-        game.check("a second time gives nothing", new MailApi.Claim(0, 0, "받을 아이템이 없어요."), take(game, "gift"));
+        game.check("a second time gives nothing", new MailApi.Claim(0, 0, "받을 아이템이 없습니다."), take(game, "gift"));
         game.until("the numbers", 8, () -> state("gift").get("claimed").getAsInt() == 1 && state("early").get("read").getAsInt() == 1);
 
         // the disk right after taking, as a sudden end would leave it
@@ -170,7 +170,7 @@ public final class MailTest implements ClientModInitializer {
         });
         send("many", "많은 선물", ALL, item("minecraft:diamond", 200) + "," + item("minecraft:diamond_sword", 2));
         game.until("the outbox to be emptied", 5, MailTest::sent);
-        game.check("what fits is given, the rest stays", new MailApi.Claim(68, 134, "가방이 꽉 찼어요. 남은 아이템은 메일에 그대로 있어요."), take(game, "many"));
+        game.check("what fits is given, the rest stays", new MailApi.Claim(68, 134, "가방이 꽉 찼습니다. 남은 아이템은 메일에 그대로 있습니다."), take(game, "many"));
         game.check("sixty-eight more", 128, has(game, Items.DIAMOND));
         game.check("nothing more goes in", 0, take(game, "many").given());
         game.server(() -> {
@@ -280,7 +280,7 @@ public final class MailTest implements ClientModInitializer {
     private static void guest(Game game) throws Exception {
         game.await("open", 100);
         game.check("the guest comes in", true, game.join(PORT));
-        game.until("the greeting", 10, () -> CHAT.stream().anyMatch(s -> s.startsWith("[메일] 안 읽은 메일이 2통 있어요.")));
+        game.until("the greeting", 10, () -> CHAT.stream().anyMatch(s -> s.startsWith("[메일] 안 읽은 메일이 2통 있습니다.")));
         game.say("ok told about letters from before");
         command(game, "메일");
         game.until("the mailbox", 5, () -> MC.screen instanceof ContainerScreen);
@@ -323,7 +323,7 @@ public final class MailTest implements ClientModInitializer {
         game.check("back again", true, game.join(PORT));
 
         game.await("half", 40);
-        game.check("told while playing", true, CHAT.stream().anyMatch(s -> s.startsWith("[메일] 새 메일이 왔어요: 많은 선물")));
+        game.check("told while playing", true, CHAT.stream().anyMatch(s -> s.startsWith("[메일] 새 메일이 왔습니다: 많은 선물")));
         game.shot("arrived");
         command(game, "메일 열기 many");
         game.check("what is left is shown", true, slot(game, 18).getCount() == 99 && slot(game, 19).getCount() == 2);
@@ -344,7 +344,7 @@ public final class MailTest implements ClientModInitializer {
         game.signal("alive");
         game.await("written", 40);
         command(game, "mail send Tester \"x\" \"y\"");
-        game.check("not everybody can write", false, CHAT.stream().anyMatch(s -> s.contains("메일을 보냈어요")));
+        game.check("not everybody can write", false, CHAT.stream().anyMatch(s -> s.contains("메일을 보냈습니다")));
         command(game, "mail");
         game.check("the letter from inside the game", "직접 쓴 편지", name(game, 0));
         game.shot("end");

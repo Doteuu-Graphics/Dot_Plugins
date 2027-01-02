@@ -47,10 +47,10 @@ final class Commands {
         Instant now = Instant.now();
         Window active = m.active();
         Window next = m.next();
-        Component answer = active != null ? DotMaintenance.line(active, "지금은 점검 중이에요. " + DotMaintenance.TEXTS.end(active, now))
+        Component answer = active != null ? DotMaintenance.line(active, "지금은 점검 중입니다. " + DotMaintenance.TEXTS.end(active, now))
             : next != null ? DotMaintenance.line(next, DotMaintenance.TEXTS.chat(
                 new Event.Warning(next, (int) Math.min(Integer.MAX_VALUE, Duration.between(now, next.start()).toSeconds() + 1)), now, m.safePlace()))
-            : Component.literal("예정된 점검이 없어요.");
+            : Component.literal("예정된 점검이 없습니다.");
         source.sendSuccess(() -> answer, false);
         return 1;
     }
@@ -58,13 +58,13 @@ final class Commands {
     private static int order(CommandSourceStack source, int minutes, String reason) {
         Maintenance m = DotMaintenance.current();
         if (m.active() != null) {
-            source.sendFailure(Component.literal("이미 점검 중이에요."));
+            source.sendFailure(Component.literal("이미 점검 중입니다."));
             return 0;
         }
         Instant now = Instant.now();
         m.order(now, now.plusSeconds(minutes * 60L), reason);
-        source.sendSuccess(() -> Component.literal(minutes == 0 ? "점검을 시작했어요. 끝낼 때는 /점검 끝내기를 써 주세요."
-            : minutes + "분 뒤에 점검을 시작해요. 취소하거나 끝낼 때는 /점검 끝내기를 써 주세요."), true);
+        source.sendSuccess(() -> Component.literal(minutes == 0 ? "점검을 시작했습니다. 끝낼 때는 /점검 끝내기를 써 주십시오."
+            : minutes + "분 뒤에 점검을 시작합니다. 취소하거나 끝낼 때는 /점검 끝내기를 써 주십시오."), true);
         return 1;
     }
 
@@ -72,10 +72,10 @@ final class Commands {
         Maintenance m = DotMaintenance.current();
         boolean going = m.active() != null;
         if (m.end(Instant.now()) == null) {
-            source.sendFailure(Component.literal("끝낼 점검이 없어요."));
+            source.sendFailure(Component.literal("끝낼 점검이 없습니다."));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal(going ? "점검을 끝냈어요." : "예정한 점검을 취소했어요."), true);
+        source.sendSuccess(() -> Component.literal(going ? "점검을 끝냈습니다." : "예정한 점검을 취소했습니다."), true);
         return 1;
     }
 }

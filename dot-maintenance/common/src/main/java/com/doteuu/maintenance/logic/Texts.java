@@ -14,7 +14,7 @@ public final class Texts {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT);
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("M월 d일 HH:mm", Locale.ROOT);
     private static final int SUBTITLE = 40;
-    public static final String SAFE_PLACE = "안전한 곳에 머물러 주세요";
+    public static final String SAFE_PLACE = "안전한 곳에 머물러 주십시오";
 
     private final ZoneId zone;
 
@@ -41,8 +41,8 @@ public final class Texts {
 
     public String chat(Event.Warning e, Instant now, int safePlace) {
         Window w = e.window();
-        return span(e.seconds()) + " 뒤(" + clock(w.start(), now) + ")에 " + w.kind().label + "을 시작해요."
-            + (w.end() == null ? "" : " " + clock(w.end(), now) + "에 끝날 예정이에요.")
+        return span(e.seconds()) + " 뒤(" + clock(w.start(), now) + ")에 " + w.kind().label + "을 시작합니다."
+            + (w.end() == null ? "" : " " + clock(w.end(), now) + "에 끝날 예정입니다.")
             + (e.seconds() <= safePlace ? " " + SAFE_PLACE + "." : "")
             + (w.message().isEmpty() ? "" : "\n" + w.message());
     }
@@ -50,7 +50,7 @@ public final class Texts {
     /** The screen of somebody who is sent out or kept out; the first line is the headline. */
     public List<String> closed(Window w, Instant now) {
         List<String> lines = new ArrayList<>();
-        lines.add("지금은 " + w.kind().label + " 중이에요");
+        lines.add("지금은 " + w.kind().label + " 중입니다");
         lines.add("");
         if (!w.message().isEmpty()) {
             lines.add(w.message());
@@ -62,15 +62,15 @@ public final class Texts {
 
     public String end(Window w, Instant now) {
         if (w.end() == null) {
-            return "끝나는 시각은 아직 정해지지 않았어요.";
+            return "끝나는 시각은 아직 정해지지 않았습니다.";
         }
         long minutes = Math.max(1, (Duration.between(now, w.end()).toSeconds() + 59) / 60);
-        return clock(w.end(), now) + "에 끝날 예정이에요. (약 " + span(minutes * 60) + " 뒤)";
+        return clock(w.end(), now) + "에 끝날 예정입니다. (약 " + span(minutes * 60) + " 뒤)";
     }
 
     /** The server's line in the server list. */
     public String motd(Window w, Instant now) {
-        return w.kind().label + " 중이에요" + (w.end() == null ? "" : " · " + clock(w.end(), now) + "까지")
+        return w.kind().label + " 중입니다" + (w.end() == null ? "" : " · " + clock(w.end(), now) + "까지")
             + (w.message().isEmpty() ? "" : "\n" + line(w.message(), SUBTITLE));
     }
 
