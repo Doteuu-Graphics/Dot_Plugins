@@ -15,6 +15,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -103,8 +109,23 @@ public final class Game {
         Thread.sleep(ms);
     }
 
+    /** Asks again when the game never got to it: leaving a server throws away all that still waits for the game's thread. */
     public <T> T client(Callable<T> what) {
-        return MC.submit(() -> call(what)).join();
+        while (true) {
+            AtomicBoolean taken = new AtomicBoolean();
+            CompletableFuture<T> answer = MC.submit(() -> taken.compareAndSet(false, true) ? call(what) : null);
+            try {
+                return answer.get(3, TimeUnit.SECONDS);
+            } catch (TimeoutException e) {
+                if (!taken.compareAndSet(false, true)) {
+                    return answer.join(); // it is being done right now, so it must not be done twice
+                }
+            } catch (ExecutionException e) {
+                throw new CompletionException(e.getCause());
+            } catch (InterruptedException e) {
+                throw new IllegalStateException(e);
+            }
+        }
     }
 
     public <T> T server(Callable<T> what) {
@@ -120,7 +141,10 @@ public final class Game {
     }
 
     public void run(Runnable what) {
-        MC.submit(what).join();
+        client(() -> {
+            what.run();
+            return null;
+        });
     }
 
     public void shot(String name) {
